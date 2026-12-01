@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<!--
+  Guia (PT) do rtexd e do mapa dos sistemas de vídeo do INEMA. Versões: en/ e es/. Números: seção #prova (contagens de 30/11/2026).
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa dos vídeos INEMA — rtexd: oito sistemas, um pedido para cada</title>
+<meta name="description" content="Grátis no INEMA: o que cada um dos oito sistemas de vídeo faz, as etapas de cada um e as quatro conferências antes de publicar. Começa pelo rtexd, que escreve a fala no jeito do Nei.">
+<meta property="og:title" content="Mapa dos vídeos INEMA — rtexd">
+<meta property="og:description" content="Tem uma ideia de vídeo? Cada ideia, um sistema. O mapa diz qual usar. Grátis no inema.club, direto na internet.">
+<meta property="og:image" content="https://inematds.github.io/rtexd/guia/assets/banner.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/rtexd/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/rtexd/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/rtexd/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206;      /* amarelo como preenchimento + letra sobre ele */
+    --amb-t:#FACC15;                      /* amarelo como letra: só no escuro */
+    --link:#FACC15; --foco:#FACC15;
+    --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo: só a marca e o idioma */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO: o teste dos 5 segundos acontece aqui */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-top:40px;padding-bottom:56px}
+  .hero h1{letter-spacing:-.03em}
+  .nome{display:inline-block;font:800 .9375rem/1.2 Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px}
+  body.light .nome{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .25em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.04}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.09rem,1.5vw,1.22rem);line-height:1.55;margin-top:18px;max-width:33em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem;color:var(--txt)}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em;color:var(--txt)}
+
+  /* caixa de imagem que ainda não existe */
+  .ph{margin:0;border:1.5px dashed var(--dash);border-radius:16px;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(127,127,150,.07) 14px 28px),var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:18px;color:var(--mut)}
+  .ph svg{width:26px;height:26px}
+  .ph b{font:600 .8125rem/1.35 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--txt)}
+  .ph span{font-size:.9rem;line-height:1.4;max-width:26em}
+  .antesdepois{padding:0;aspect-ratio:4/3;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:0;overflow:hidden}
+  .antesdepois .lado{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:16px;text-align:left}
+  .antesdepois .lado + .lado{border-left:1.5px dashed var(--dash);background:rgba(250,204,21,.06)}
+  .antesdepois .rot{font:800 .8125rem Sora,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--txt)}
+  .antesdepois .lado span{font-size:.9rem;max-width:none}
+  .antesdepois .selo{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:max-content;max-width:86%;display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--dash);border-radius:12px;padding:12px 16px}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:38em}
+
+  /* passos: todos com a mesma forma */
+  .passos{margin-top:34px;display:grid;gap:16px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+  .passo > *{min-width:0}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.vigia{background:var(--fill);border-color:var(--fill);color:var(--tinta)}   /* o programa do kit */
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}            /* a IA: outra peça, outra cor */
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+  .ph-passo{aspect-ratio:4/3}
+  .dica{grid-column:1/-1;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px}
+  .dica b{font-family:Sora,sans-serif;font-weight:600}
+
+  /* vídeos: dois curtos, em pé */
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,230px));gap:16px;margin-top:26px}
+  .ph-short{aspect-ratio:9/16;padding:14px}
+
+  /* precisa / não faz */
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .depois{margin-top:18px;color:var(--mut);font-size:.97rem;display:grid;gap:6px}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  /* fecho */
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;gap:34px;padding-top:34px;padding-bottom:48px}
+    .antesdepois{aspect-ratio:16/10}
+    .passo{grid-template-columns:1fr;gap:18px}
+    .ph-passo{aspect-ratio:16/9}
+    .duas{grid-template-columns:1fr}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .nome{margin-bottom:12px;font-size:.875rem}
+    .antesdepois{aspect-ratio:4/3} .antesdepois .selo{top:30%}
+    .lead{margin-top:16px}
+    .cta{margin-top:20px} .cta .btn{flex:1 1 auto}
+    .fatos{margin-top:20px}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .tag{margin-top:0}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .ph-short{padding:10px}
+    .pedido-barra .btn{width:100%}
+  }
+  /* ===== v2 completo: o que voltou ===== */
+  :root{--azul:#3B9EFF}
+  body.light{--azul:#0b63c4}
+  .topo .wrap{flex-wrap:wrap}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut);font-weight:600}
+  .menu a:hover{color:var(--txt)}
+  /* nome forte: VIGIA grande em azul (regra V11 do banner) + o nome do kit */
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .vigia{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(1.1rem,2vw,1.35rem)/1.1 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{font-size:clamp(1.7rem,3.6vw,2.5rem)}
+  .banner{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .banner img,.largo img,.pub img{display:block;width:100%;height:auto}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+  /* passos sem imagem: uma coluna */
+  .passos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .passo{grid-template-columns:1fr;display:block}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  /* três jeitos */
+  .jeitos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+  .jeito{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+  .jeito:first-child{border-color:var(--fill)}
+  .jeito .num{font:600 .75rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jeito h3{font-size:1.35rem;font-weight:800}
+  .jeito .bom{font-weight:600}
+  .jeito p{font-size:.97rem}
+  .jeito .origem{margin-top:auto;color:var(--mut);font-size:.88rem}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash);color:var(--txt)}
+  .tabela-wrap{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;color:var(--mut);white-space:nowrap}
+  /* silêncio / bilhete */
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .mut{color:var(--mut);font-size:.97rem}
+  .partes{margin:12px 0 0;padding-left:1.3em;display:grid;gap:8px}
+  .bloco .lista{margin:8px 0 12px}
+  /* vídeos */
+  .videos{grid-template-columns:repeat(2,minmax(0,260px))}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+  /* prova */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.2rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+  #prova .sub{margin-top:20px;max-width:52em;font-size:.93rem}
+  @media (max-width:900px){
+    .publicos,.jeitos{grid-template-columns:1fr}
+    .passos{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+  }
+  @media (max-width:480px){
+    .numeros{grid-template-columns:1fr}
+    .videos{grid-template-columns:1fr 1fr}
+  }
+  .largo.m{max-width:760px}
+  /* topo: a imagem da direita ocupa a altura do texto, sem flutuar */
+  .hero .wrap{align-items:stretch}
+  .hero-img{display:flex}
+  .hero-img img{width:100%;height:100%;object-fit:cover}
+  .largo.topo-sec{margin:0 0 40px}
+  @media (max-width:900px){ .hero-img img{height:auto;aspect-ratio:3/2} }
+  .diag{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px 10px 6px;position:relative}
+  .diag svg{width:100%;height:auto;display:block}
+  .diag .ctl{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 8px;font:600 .78rem Sora;color:var(--mut)}
+  .diag .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora;cursor:pointer}
+  .diag .ctl button:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+  .nd rect{fill:var(--nd);stroke:var(--line);stroke-width:1.5;transition:fill .35s,stroke .35s}
+  .nd.on rect{fill:var(--ndon);stroke:var(--amb)}
+  .nd.wait rect{stroke:var(--amb);stroke-dasharray:6 5}
+  .nd .t{font:700 15px Sora,sans-serif;fill:var(--txt)}
+  .nd .s{font:400 12.5px Inter,sans-serif;fill:var(--mut)}
+  .lnk{stroke:var(--mut);stroke-width:2;opacity:.45;stroke-dasharray:3 5}
+  .lb{font:600 11.5px Sora,sans-serif;fill:var(--mut)}
+  .ping{font:700 12px Sora,sans-serif;fill:var(--amb)}
+  body.light .ping{fill:#854d0e}
+  .tok{fill:var(--amb)} body.light .tok{fill:#EAB308}
+  .ring{fill:none;stroke:var(--amb);stroke-width:2;opacity:0}
+  .falha{font:600 11.5px Sora,sans-serif;fill:var(--bad)}  /* v2.2: duas imagens à direita no topo (banner ao lado do título, hero ao lado do botão) */
+  :root{--amb:#FACC15;--bad:#F0918A;--nd:#1b1b24;--ndon:#2a2410}
+  body.light{--amb:#a16207;--bad:#A83426;--nd:#ffffff;--ndon:#FEF9C3}
+  .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:center}
+  .h-top{grid-area:top}.h-bot{grid-area:bot}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+  .h-bot .lead{margin-top:0}
+  /* fluxo do vigia ao lado dos 4 passos */
+  .fluxo{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;margin-top:30px;align-items:start}
+  .fluxo-diag{position:sticky;top:16px}
+  .fluxo .passos{margin-top:0;grid-template-columns:1fr}
+  .legenda{color:var(--mut);font-size:.85rem;margin-top:8px;text-align:center}
+  .jeito .diag{margin-bottom:6px}
+  .ver-fluxo{font:600 .85rem Sora,sans-serif;text-decoration:none}
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1"}
+    .fluxo{grid-template-columns:1fr}
+    .fluxo-diag{position:static;max-width:380px;margin:0 auto;width:100%}
+  }
+  /* v2.3 */
+  .hero .wrap{align-items:start}
+  .h-top .lead{margin-top:18px}
+  .h-bot{align-self:start}
+  .hero .f1{align-self:start}
+  .hero .f2{align-self:start}
+  .fluxo-baixo{max-width:420px;margin:26px auto 0}
+  .passos{grid-template-columns:1fr !important;max-width:860px}
+  .kicker{font:800 .8rem Sora,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--amb-t);margin-bottom:10px}
+  .kicker-s{font:700 .78rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:10px;text-align:center}
+  .diags3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .questao .sub{margin-top:12px}
+  @media (max-width:900px){
+    .diags3{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+  }
+  /* v2.4: respiro */
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+  .largo.topo-sec{margin:0}
+  #jeitos .jeitos{gap:24px;margin-top:32px}
+  #jeitos .tabela-wrap{margin-top:48px}
+  #jeitos .kicker-s{margin-top:56px !important;margin-bottom:16px}
+  #jeitos .diags3{gap:24px}
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+  /* v2.5 */
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:340px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .origem{color:var(--mut);font-size:.9rem}
+  .jl-txt .analogia{margin-top:4px}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+  @media (max-width:900px){.jeito-l{grid-template-columns:1fr}.jl-diag{max-width:380px;width:100%;margin:0 auto}}
+</style>
+</head>
+<body>
+
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Seções">
+    <a href="#jeitos">Os 8 sistemas</a><a href="#revisoes">Revisões</a><a href="#importantes">Qual usar</a><a href="#comecar">Na prática</a><a href="#prova">Medido</a>
+  </nav>
+  <span class="lang" aria-label="Idioma">
+    <a class="on" href="./" aria-current="true">PT</a>
+    <a href="en/">EN</a>
+    <a href="es/">ES</a>
+  </span>
+</div></div>
+
+<!-- ========== TOPO ========== -->
+<header class="hero" id="top"><div class="wrap">
+  <div class="h-top">
+    <h1>
+      <span class="marcao"><span class="vigia">Mapa</span> <span class="esp">dos vídeos INEMA</span></span><span class="vh">: </span>
+      <span class="manchete"><span class="l">Tem uma ideia de vídeo?</span> <span class="l">Cada ideia, um sistema.</span> <span class="l"><em>O mapa diz qual usar.</em></span></span>
+    </h1>
+    <p class="lead">Você tem uma ideia e não sabe se ela vira um vídeo curto, um vídeo que explica ou um canal que posta sozinho. Escolher errado custa horas. O mapa mostra os 8 sistemas de vídeo do INEMA, o clube grátis de IA do Nei Maldaner. Começa pelo rtexd, o primeiro sistema do mapa, que escreve uma fala que qualquer pessoa entende de primeira.</p>
+  </div>
+  <figure class="f2"><img src="assets/banner.jpg" alt="Mapa dos vídeos INEMA: oito sistemas, um pedido para cada" width="1400" height="788"></figure>
+  <div class="h-bot">
+    <div class="cta">
+      <a class="btn" href="#comecar">Copiar o pedido e começar
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a class="btn ghost" href="#jeitos">Ver os 8 sistemas</a>
+    </div>
+    <ul class="fatos">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grátis e aberto. Você não precisa programar: cola um pedido na sua IA.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Os 8 sistemas que o INEMA usa na produção de verdade, com as etapas de cada um.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Medido: 172 revisões de 125 reels do r7ex em 30 dias; 23 voltaram para correção.</span></li>
+    </ul>
+  </div>
+  <figure class="f1"><img src="assets/hero.jpg" alt="Mesa de controle de um estúdio com vários monitores de vídeo acesos" width="1100" height="734"></figure>
+</div></header>
+
+<main>
+
+<!-- ========== EM UMA FRASE ========== -->
+<section id="resumo"><div class="wrap"><div class="col">
+  <p class="kicker">Em uma frase</p>
+  <p class="frase"><strong>Você quer transformar uma ideia em vídeo sem errar o formato nem publicar algo que ninguém conferiu.</strong> Este mapa mostra os oito sistemas de vídeo do INEMA, o que entra e o que sai de cada um, e as conferências que cada vídeo atravessa:</p>
+  <ul class="tres-j">
+    <li><b>o rtexd</b>: escreve só a fala, do jeito que o Nei explica (o que é novo, qual é o problema, o que fazer);</li>
+    <li><b>os reels</b> (vídeos curtos em pé): r7ex, rtex e rtexjp, cada um com o seu molde, ou seja, a sua estrutura fixa;</li>
+    <li><b>os explicativos</b>: explicavideos e refazvideo;</li>
+    <li><b>os automáticos</b>: radar-viral e eventosextremos, que rodam sozinhos todo dia.</li>
+  </ul>
+  <p class="mut">Nei Maldaner é o criador do INEMA e a voz dos vídeos. O avatar é a versão dele em vídeo, feita no HeyGen (um gerador de vídeo com rosto e voz). Seis dos oito usam. Você pode trocar pelo seu rosto e pela sua voz.</p>
+</div></div></section>
+
+<!-- ========== PARA QUEM ========== -->
+<section id="quem"><div class="wrap">
+  <p class="kicker">Para quem</p>
+  <h2>É para você se…</h2>
+  <div class="publicos">
+    <article class="pub"><img src="assets/quem-curto.jpg" alt="Criadora grava um reel com o celular num tripé" loading="lazy" width="760" height="506">
+      <h3>Você faz vídeo curto</h3>
+      <p>Tem uma opinião ou uma novidade e quer um reel que prenda nos primeiros segundos. Precisa saber qual molde serve: 7 etapas, N peças ou ilustrado.</p>
+      <p class="usa">Usa: <b>rtexd, r7ex, rtex, rtexjp</b></p></article>
+    <article class="pub"><img src="assets/quem-explica.jpg" alt="Homem explica um diagrama de projeto para a câmera" loading="lazy" width="760" height="506">
+      <h3>Você explica projeto ou ferramenta</h3>
+      <p>Quer mostrar como algo funciona, com telas reais e capítulos, ou refazer em português um vídeo bom que você viu.</p>
+      <p class="usa">Usa: <b>explicavideos, refazvideo</b></p></article>
+    <article class="pub"><img src="assets/quem-canal.jpg" alt="Mulher toma café enquanto o notebook publica vídeos sozinho" loading="lazy" width="760" height="506">
+      <h3>Você quer um canal que roda sozinho</h3>
+      <p>Quer um vídeo por dia sobre um nicho ou um alerta, com fonte na tela, sem pedir nada a cada vez.</p>
+      <p class="usa">Usa: <b>radar-viral, eventosextremos</b></p></article>
+  </div>
+</div></section>
+
+<!-- ========== COMO FUNCIONA ========== -->
+<section id="passos"><div class="wrap">
+  <figure class="largo topo-sec"><img src="assets/banner-grade.jpg" alt="O roteiro, os reels virais, os explicativos, os radares diários, o clima ao vivo e as revisões" loading="lazy" width="1400" height="788"></figure>
+  <hr class="risco">
+  <p class="kicker">Como funciona</p>
+  <h2>Todo vídeo passa pelas mesmas 5 fases</h2>
+  <p class="sub">O que muda de um sistema para outro é a entrada, o formato e quantas conferências ele faz.</p>
+  <div class="passos">
+    <article class="passo">
+      <header><span class="n">1</span><h3>A entrada</h3></header>
+      <div class="quem"><span class="tag">Você</span><p>Dá um tema, uma tese, um link, um vídeo de referência. Nos automáticos, quem dá a entrada é o relógio: a fonte é o YouTube do nicho ou os dados do clima.</p></div>
+      <p class="porque"><span>Por quê</span>A entrada decide o sistema. Tema vira reel, link vira explicativo, dado vira alerta.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">2</span><h3>A fala</h3></header>
+      <div class="quem"><span class="tag ia">A IA</span><p>Pesquisa, confere os números na fonte e escreve o roteiro no molde do sistema.</p></div>
+      <p class="porque"><span>Por quê</span>A fala é o que a pessoa ouve. Se ela não entende de primeira, nenhum visual salva.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">3</span><h3>As conferências antes do gasto</h3></header>
+      <div class="quem"><span class="tag vigia">O programa</span><p>Confere as regras do molde: tamanho, gancho, fonte em cada número.</p></div>
+      <div class="quem"><span class="tag ia">A IA</span><p>Dá nota ao roteiro. Só passa o que tem a nota mínima.</p></div>
+      <div class="quem"><span class="tag">Você</span><p>Aprova o avatar quando o sistema pede. No INEMA, quem pede pelo bot do Telegram (um robô de conversa que dispara a produção) já aprova no próprio pedido. Você não precisa desse bot para usar o mapa.</p></div>
+      <p class="porque"><span>Por quê</span>O avatar custa tempo e crédito. Barrar um roteiro fraco aqui é barato; refazer depois, não.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">4</span><h3>O vídeo</h3></header>
+      <div class="quem"><span class="tag vigia">O programa</span><p>Manda a fala ao HeyGen (ou a uma voz gerada no computador), espera o avatar, monta imagens, legenda e som e gera o arquivo final (o render).</p></div>
+      <p class="porque"><span>Por quê</span>Essa parte demora de minutos a horas e não precisa de ninguém olhando.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">5</span><h3>As conferências finais e a entrega</h3></header>
+      <div class="quem"><span class="tag vigia">O programa</span><p>Confere o vídeo pronto: tela vazia, texto cortado, som.</p></div>
+      <div class="quem"><span class="tag ia">A IA</span><p>Uma IA nova, que não escreveu nada, assiste como espectador e aprova ou para.</p></div>
+      <p class="porque"><span>Por quê</span>Quem escreveu não enxerga o próprio erro. Depois disso o vídeo entra na fila do canal, que publica no horário marcado.</p>
+    </article>
+  </div>
+</div></section>
+
+<!-- ========== OS 8 SISTEMAS ========== -->
+<section id="jeitos"><div class="wrap">
+  <p class="kicker">Os 8 sistemas</p>
+  <h2>Oito sistemas, cada um com as suas etapas</h2>
+  <p class="sub">Cada faixa mostra o caminho de um sistema, do pedido à entrega. Os passos com borda tracejada são os que esperam: uma aprovação, uma nota ou o avatar.</p>
+  <div class="jeitos-l">
+
+    <article class="jeito-l" id="rtexd">
+      <div class="jl-diag"><div class="diag" data-diag>
+<div class="ctl"><span data-rot>rtexd</span><button type="button" data-btn>Pausar</button></div>
+<svg viewBox="0 0 360 516" role="img" aria-label="Fluxo do rtexd: tema, fala em três tempos, fatos conferidos, leitura em voz alta e roteiro pronto">
+<line class="lnk" x1="30" y1="76" x2="30" y2="440"/>
+<g class="nd" data-dwell="800" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · Tema ou opinião</text><text class="s" x="16" y="43">você conta o assunto</text></g>
+<g class="nd" data-dwell="1000" transform="translate(30,118)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · A fala</text><text class="s" x="16" y="43">novidade, problema, saída</text></g>
+<g class="nd" data-dwell="1000" transform="translate(30,216)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · Fatos conferidos</text><text class="s" x="16" y="43">preço e plano na fonte oficial</text></g>
+<g class="nd wait" data-dwell="2400" data-checks="ainda confuso|ainda confuso|claro ✓" data-pref="leitura:" transform="translate(30,314)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · Lê em voz alta</text><text class="s" x="16" y="43">um leigo entende de primeira?</text></g>
+<g class="nd" data-dwell="1300" transform="translate(30,412)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">5 · Roteiro pronto</text><text class="s" x="16" y="43">vira vídeo em outro sistema</text></g>
+<text class="ping" x="180" y="502" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg></div></div>
+      <div class="jl-txt">
+      <p class="num">Sistema 1 · só a fala</p>
+      <h3>rtexd</h3>
+      <p class="bom">Para quando a mensagem é "isso é novo, tem este problema, faça assim".</p>
+      <p>Escreve a fala de um reel no jeito do Nei: primeiro o que foi lançado e o que permite fazer, depois por que parece bom e qual é o problema na sua vida, e por fim o que você pode fazer. Não faz vídeo: entrega o texto, que entra no explicavideos ou num reel.</p>
+      <p class="analogia"><b>Como no dia a dia:</b> o amigo que entende do assunto e te explica no café, sem jargão, e termina dizendo o que ele faria no seu lugar.</p>
+      <ul class="chips"><li>só texto</li><li>sem avatar</li><li>opinião separada de fato</li></ul>
+      <p class="origem">Nasceu de uma crítica do Nei, em 29/11/2026, a um roteiro que tinha virado lista técnica.</p>
+      </div>
+    </article>
+
+    <article class="jeito-l" id="r7ex">
+      <div class="jl-diag"><div class="diag" data-diag>
+<div class="ctl"><span data-rot>r7ex</span><button type="button" data-btn>Pausar</button></div>
+<svg viewBox="0 0 360 614" role="img" aria-label="Fluxo do r7ex: tese, ficha em 7 etapas, crítico com nota, avatar no HeyGen, montagem com revisor e fila do canal">
+<line class="lnk" x1="30" y1="76" x2="30" y2="538"/>
+<g class="nd" data-dwell="800" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · Tese forte</text><text class="s" x="16" y="43">você diz o tema e o canal</text></g>
+<g class="nd" data-dwell="1000" transform="translate(30,118)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · Ficha em 7 etapas</text><text class="s" x="16" y="43">gancho, medo, desejo… comentário</text></g>
+<g class="nd wait" data-dwell="2600" data-checks="nota 6|nota 7|nota 8 ✓" data-pref="crítico:" transform="translate(30,216)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · Regras e crítico</text><text class="s" x="16" y="43">passa com gancho 8 e média 7,5</text></g>
+<g class="nd wait" data-dwell="2800" data-checks="ainda não|ainda não|pronto ✓" data-pref="HeyGen:" transform="translate(30,314)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · Avatar do Nei</text><text class="s" x="16" y="43">minutos a horas de espera</text></g>
+<g class="nd" data-dwell="1100" transform="translate(30,412)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">5 · Montagem e revisor</text><text class="s" x="16" y="43">capa, imagens, legenda, folha</text></g>
+<g class="nd" data-dwell="1300" transform="translate(30,510)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">6 · Fila do canal</text><text class="s" x="16" y="43">publica no horário marcado</text></g>
+<text class="ping" x="180" y="600" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg></div></div>
+      <div class="jl-txt">
+      <p class="num">Sistema 2 · reel viral</p>
+      <h3>r7ex</h3>
+      <p class="bom">Para uma tese forte que precisa parar quem rola o feed.</p>
+      <p>Um reel vertical de 40 a 50 segundos em 7 etapas de gatilho: gancho, medo, desejo, facilidade, descoberta, benefício e o convite para comentar. Tem acabamento de telejornal, com manchete desenhada na abertura, painéis no tempo da fala e o Nei em meia tela.</p>
+      <p class="analogia"><b>Como no dia a dia:</b> a chamada do telejornal antes do intervalo: uma frase que te faz ficar.</p>
+      <ul class="chips"><li>9:16, 40–50 s</li><li>12 passos</li><li>avatar do HeyGen</li></ul>
+      </div>
+    </article>
+
+    <article class="jeito-l" id="rtex">
+      <div class="jl-diag"><div class="diag" data-diag>
+<div class="ctl"><span data-rot>rtex</span><button type="button" data-btn>Pausar</button></div>
+<svg viewBox="0 0 360 614" role="img" aria-label="Fluxo do rtex: tema com método, fontes com data, roteiro em N peças, regras e crítico, avatar e render, revisão e fila">
+<line class="lnk" x1="30" y1="76" x2="30" y2="538"/>
+<g class="nd" data-dwell="800" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · Tema com método</text><text class="s" x="16" y="43">os passos que resolvem algo</text></g>
+<g class="nd" data-dwell="1000" transform="translate(30,118)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · Fontes com data</text><text class="s" x="16" y="43">cada número conferido</text></g>
+<g class="nd" data-dwell="1000" transform="translate(30,216)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · Roteiro em N peças</text><text class="s" x="16" y="43">gancho, prova, passos, pergunta</text></g>
+<g class="nd wait" data-dwell="2600" data-checks="nota 6|nota 7|tese 8 ✓" data-pref="crítico:" transform="translate(30,314)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · Regras e crítico</text><text class="s" x="16" y="43">nenhum bloco abaixo de 6</text></g>
+<g class="nd" data-dwell="1100" transform="translate(30,412)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">5 · Avatar e render</text><text class="s" x="16" y="43">prints reais, capa, ritmo</text></g>
+<g class="nd" data-dwell="1300" transform="translate(30,510)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">6 · Conferência e fila</text><text class="s" x="16" y="43">16 quadros + revisor</text></g>
+<text class="ping" x="180" y="600" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg></div></div>
+      <div class="jl-txt">
+      <p class="num">Sistema 3 · reel de método</p>
+      <h3>rtex</h3>
+      <p class="bom">Para ensinar um método em poucos passos e ouvir a opinião de quem assiste.</p>
+      <p>Um reel de 60 a 90 segundos: gancho, uma prova com fonte em até 20 segundos, o seu problema ("não é culpa sua"), as peças do método com índice na tela, a ressalva honesta, uma frase de efeito depois de um silêncio e uma pergunta de opinião no fim.</p>
+      <p class="analogia"><b>Como no dia a dia:</b> a receita contada por quem já errou: "são três passos, e o segundo é onde todo mundo se perde".</p>
+      <ul class="chips"><li>9:16, 60–90 s</li><li>15 passos</li><li>avatar do HeyGen</li></ul>
+      </div>
+    </article>
+
+    <article class="jeito-l" id="rtexjp">
+      <div class="jl-diag"><div class="diag" data-diag>
+<div class="ctl"><span data-rot>rtexjp</span><button type="button" data-btn>Pausar</button></div>
+<svg viewBox="0 0 360 516" role="img" aria-label="Fluxo do rtexjp: pauta e roteiro, você aprova, desenhos e voz local, render com portão de beleza, revisor e fila">
+<line class="lnk" x1="30" y1="76" x2="30" y2="440"/>
+<g class="nd" data-dwell="800" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · Pauta e roteiro</text><text class="s" x="16" y="43">o mesmo molde do rtex</text></g>
+<g class="nd wait" data-dwell="2200" data-checks="esperando você|aprovado ✓" data-pref="portão:" transform="translate(30,118)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · Você aprova</text><text class="s" x="16" y="43">gancho, pergunta e números</text></g>
+<g class="nd" data-dwell="1100" transform="translate(30,216)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · Desenhos e voz local</text><text class="s" x="16" y="43">sem HeyGen, sem custo</text></g>
+<g class="nd" data-dwell="1100" transform="translate(30,314)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · Render e beleza</text><text class="s" x="16" y="43">portão confere cada quadro</text></g>
+<g class="nd" data-dwell="1300" transform="translate(30,412)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">5 · Revisor e fila</text><text class="s" x="16" y="43">"pararia de rolar?" nota 0 a 10</text></g>
+<text class="ping" x="180" y="502" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg></div></div>
+      <div class="jl-txt">
+      <p class="num">Sistema 4 · reel ilustrado</p>
+      <h3>rtexjp</h3>
+      <p class="bom">Para o molde do rtex sem gravar nada e sem pagar o avatar do HeyGen.</p>
+      <p>Monta o reel com desenhos em azul-marinho e um Nei desenhado grande, com a voz gerada no próprio computador. Não paga serviço, mas pede um computador com placa de vídeo (GPU) e alguns programas instalados, que a sua IA ajuda a montar. É aberto para quem quiser trocar a voz e o personagem pelos seus.</p>
+      <p class="analogia"><b>Como no dia a dia:</b> o quadrinho do jornal que conta a notícia com um personagem fixo.</p>
+      <ul class="chips"><li>9:16</li><li>14 passos</li><li>pede placa de vídeo</li></ul>
+      </div>
+    </article>
+
+    <article class="jeito-l" id="refazvideo">
+      <div class="jl-diag"><div class="diag" data-diag>
+<div class="ctl"><span data-rot>refazvideo</span><button type="button" data-btn>Pausar</button></div>
+<svg viewBox="0 0 360 614" role="img" aria-label="Fluxo do refazvideo: vídeo de referência, prints e roteiro, storyboard aprovado, avatar, render em duas passadas, conferência e entrega">
+<line class="lnk" x1="30" y1="76" x2="30" y2="538"/>
+<g class="nd" data-dwell="800" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · Vídeo de referência</text><text class="s" x="16" y="43">baixa e transcreve</text></g>
+<g class="nd" data-dwell="1000" transform="translate(30,118)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · Prints e roteiro</text><text class="s" x="16" y="43">as telas que explicam</text></g>
+<g class="nd wait" data-dwell="2200" data-checks="esperando você|pode fazer ✓" data-pref="storyboard:" transform="translate(30,216)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · Storyboard</text><text class="s" x="16" y="43">cena, fala e print, para aprovar</text></g>
+<g class="nd wait" data-dwell="2400" data-checks="ainda não|pronto ✓" data-pref="HeyGen:" transform="translate(30,314)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · Avatar do Nei</text><text class="s" x="16" y="43">pelo estúdio, por bloco</text></g>
+<g class="nd" data-dwell="1100" transform="translate(30,412)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">5 · Render em duas passadas</text><text class="s" x="16" y="43">sincroniza e depois anima</text></g>
+<g class="nd" data-dwell="1300" transform="translate(30,510)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">6 · Confere e entrega</text><text class="s" x="16" y="43">11 quadros, depois bot e YouTube</text></g>
+<text class="ping" x="180" y="600" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg></div></div>
+      <div class="jl-txt">
+      <p class="num">Sistema 5 · explicativo a partir de outro vídeo</p>
+      <h3>refazvideo</h3>
+      <p class="bom">Para um vídeo bom que você viu e quer explicar do seu jeito, em português.</p>
+      <p>Assiste a referência, escolhe as telas que explicam, escreve um roteiro novo e mostra um storyboard (a lista de cenas com fala e imagem) para você aprovar. Só depois do "pode fazer" gera o avatar. O vídeo final não cita a fonte: é uma explicação sua.</p>
+      <p class="analogia"><b>Como no dia a dia:</b> você assiste a uma aula boa e depois explica para a sua turma, com os seus exemplos.</p>
+      <ul class="chips"><li>16:9 e 9:16</li><li>12 passos</li><li>usa o motor do explicavideos</li></ul>
+      </div>
+    </article>
+
+    <article class="jeito-l" id="explicavideos">
+      <div class="jl-diag"><div class="diag" data-diag>
+<div class="ctl"><span data-rot>explicavideos</span><button type="button" data-btn>Pausar</button></div>
+<svg viewBox="0 0 360 516" role="img" aria-label="Fluxo do explicavideos: pedido e material, chamada e plano, portões, visual e avatar, render com QA viral e publicação">
+<line class="lnk" x1="30" y1="76" x2="30" y2="440"/>
+<g class="nd" data-dwell="800" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · Pedido e material</text><text class="s" x="16" y="43">links, fotos, trechos de vídeo</text></g>
+<g class="nd" data-dwell="1000" transform="translate(30,118)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · Chamada e plano</text><text class="s" x="16" y="43">a dor ou o desejo, e a duração</text></g>
+<g class="nd wait" data-dwell="2400" data-checks="fala longa demais|sem dor na abertura|passou ✓" data-pref="portão:" transform="translate(30,216)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · Portões do plano</text><text class="s" x="16" y="43">barram antes do avatar</text></g>
+<g class="nd" data-dwell="1100" transform="translate(30,314)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · Visual e avatar</text><text class="s" x="16" y="43">material real primeiro</text></g>
+<g class="nd" data-dwell="1300" transform="translate(30,412)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">5 · Render, QA viral, canal</text><text class="s" x="16" y="43">os 3 primeiros segundos param?</text></g>
+<text class="ping" x="180" y="502" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg></div></div>
+      <div class="jl-txt">
+      <p class="num">Sistema 6 · explicativo de projeto ou notícia</p>
+      <h3>explicavideos</h3>
+      <p class="bom">Para explicar um projeto, um guia ou uma notícia, inclusive em vídeo longo.</p>
+      <p>Junta o material real (telas, fotos, trechos de vídeo), escreve a chamada e um plano com a duração, passa pelos portões (conferências que barram o que está fora da regra) e só então gera o avatar. Faz 16:9 e 9:16, em capítulos, e é o padrão quando a fala do rtexd vira vídeo.</p>
+      <p class="analogia"><b>Como no dia a dia:</b> o professor que leva o objeto de verdade para a sala em vez de só desenhar no quadro.</p>
+      <ul class="chips"><li>16:9 e 9:16</li><li>vídeo longo</li><li>avatar do HeyGen</li></ul>
+      </div>
+    </article>
+
+    <article class="jeito-l" id="radar-viral">
+      <div class="jl-diag"><div class="diag" data-diag>
+<div class="ctl"><span data-rot>radar-viral</span><button type="button" data-btn>Pausar</button></div>
+<svg viewBox="0 0 360 516" role="img" aria-label="Fluxo do radar-viral: o relógio dispara, escuta os maiores canais do nicho, roteiro com trecho literal, conferência e entrega na fila">
+<line class="lnk" x1="30" y1="76" x2="30" y2="440"/>
+<g class="nd" data-dwell="800" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · O relógio dispara</text><text class="s" x="16" y="43">de madrugada, um por nicho</text></g>
+<g class="nd" data-dwell="1000" transform="translate(30,118)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · Escuta os canais</text><text class="s" x="16" y="43">transcreve no próprio computador</text></g>
+<g class="nd" data-dwell="1000" transform="translate(30,216)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · Roteiro com citação</text><text class="s" x="16" y="43">quem disse, onde, o trecho literal</text></g>
+<g class="nd wait" data-dwell="2400" data-checks="trecho não achado|refaz uma vez|confere ✓" data-pref="conferência:" transform="translate(30,314)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · Conferência</text><text class="s" x="16" y="43">o trecho existe na fala original?</text></g>
+<g class="nd" data-dwell="1300" transform="translate(30,412)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">5 · Avatar e fila</text><text class="s" x="16" y="43">publica no horário do canal</text></g>
+<text class="ping" x="180" y="502" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg></div></div>
+      <div class="jl-txt">
+      <p class="num">Sistema 7 · automático por nicho</p>
+      <h3>radar-viral</h3>
+      <p class="bom">Para um vídeo por dia sobre o que os maiores canais de um assunto disseram.</p>
+      <p>São cinco radares: finanças, saúde, direito, contabilidade e futebol. Cada um ouve os maiores canais do nicho, escreve um roteiro com fonte em toda cena e entrega na fila do canal. No fim de semana faz também um vídeo longo com "a semana explicada". Se o avatar falhar, sai a versão com foto e voz do Nei.</p>
+      <p class="analogia"><b>Como no dia a dia:</b> o clipping que alguém lê de madrugada para você saber no café o que os especialistas disseram.</p>
+      <ul class="chips"><li>5 nichos</li><li>1 vídeo por dia cada</li><li>sem pedido</li></ul>
+      </div>
+    </article>
+
+    <article class="jeito-l" id="eventosextremos">
+      <div class="jl-diag"><div class="diag" data-diag>
+<div class="ctl"><span data-rot>eventosextremos</span><button type="button" data-btn>Pausar</button></div>
+<svg viewBox="0 0 360 516" role="img" aria-label="Fluxo do eventosextremos: o relógio dispara, dados oficiais, roteiro e mapa 3D, portões de tom e publicação">
+<line class="lnk" x1="30" y1="76" x2="30" y2="440"/>
+<g class="nd" data-dwell="800" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · O relógio dispara</text><text class="s" x="16" y="43">6 rodadas ao longo do dia</text></g>
+<g class="nd" data-dwell="1000" transform="translate(30,118)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · Dados do dia</text><text class="s" x="16" y="43">alertas, satélite, previsão, vídeos</text></g>
+<g class="nd" data-dwell="1000" transform="translate(30,216)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · Roteiro e mapa 3D</text><text class="s" x="16" y="43">cada número com fonte na tela</text></g>
+<g class="nd wait" data-dwell="2400" data-checks="tom errado|passou ✓" data-pref="portão:" transform="translate(30,314)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · Portões de tom</text><text class="s" x="16" y="43">fala com você, sem alarde</text></g>
+<g class="nd" data-dwell="1300" transform="translate(30,412)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">5 · Avatar e redes</text><text class="s" x="16" y="43">YouTube, Instagram, TikTok</text></g>
+<text class="ping" x="180" y="502" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg></div></div>
+      <div class="jl-txt">
+      <p class="num">Sistema 8 · automático de clima</p>
+      <h3>eventosextremos</h3>
+      <p class="bom">Para avisar sobre tempo severo com dado oficial, várias vezes por dia.</p>
+      <p>Baixa os alertas oficiais por município, as imagens de satélite e a previsão de chuva e vento (uma das rodadas usa os vídeos do dia de um perfil de clima do Sul), anima tudo num mapa 3D e narra com a voz do Nei. Os portões barram tom errado: tem que falar com "você", sem "segue o canal" e sem passar de 3 minutos. Sem avatar, o vídeo vai só ao YouTube.</p>
+      <p class="analogia"><b>Como no dia a dia:</b> a sala de crise da Defesa Civil, contada por alguém que te diz o que fazer.</p>
+      <ul class="chips"><li>9:16 curto</li><li>6 rodadas por dia</li><li>sem pedido</li></ul>
+      </div>
+    </article>
+  </div>
+
+  <div class="tabela-wrap">
+  <table class="tabela">
+    <thead><tr><th></th><th>Entra</th><th>Sai</th><th>Avatar</th><th>Quem dispara</th></tr></thead>
+    <tbody>
+      <tr><th>rtexd</th><td>tema ou opinião</td><td>texto da fala</td><td>nenhum</td><td>você</td></tr>
+      <tr><th>r7ex</th><td>tese forte</td><td>reel 40–50 s</td><td>Nei (HeyGen)</td><td>você</td></tr>
+      <tr><th>rtex</th><td>tema com método</td><td>reel 60–90 s</td><td>Nei (HeyGen)</td><td>você</td></tr>
+      <tr><th>rtexjp</th><td>tema</td><td>reel ilustrado</td><td>Nei desenhado, voz do computador</td><td>você</td></tr>
+      <tr><th>refazvideo</th><td>assunto + vídeo de referência</td><td>explicativo com telas</td><td>Nei (HeyGen)</td><td>você</td></tr>
+      <tr><th>explicavideos</th><td>projeto, link ou notícia</td><td>16:9 e 9:16, até longo</td><td>Nei (HeyGen)</td><td>você</td></tr>
+      <tr><th>radar-viral</th><td>maiores canais do nicho</td><td>1 vídeo por dia por nicho</td><td>Nei, ou foto e voz</td><td>o relógio</td></tr>
+      <tr><th>eventosextremos</th><td>dados do clima</td><td>alerta curto</td><td>Nei, ou só o mapa</td><td>o relógio</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<!-- ========== REVISÕES ========== -->
+<section id="revisoes"><div class="wrap">
+  <p class="kicker">As 4 conferências</p>
+  <h2>Revisões, validações e críticos: a etapa à parte</h2>
+  <p class="sub">Todo vídeo atravessa até quatro conferências. Duas acontecem antes de gastar o avatar, duas depois que o vídeo existe. A regra que vale para todas: quem escreveu não revisa.</p>
+  <figure class="largo m"><img src="assets/revisao.jpg" alt="Um filme passa por quatro mesas e em cada uma um robô confere uma coisa diferente" loading="lazy" width="760" height="506"></figure>
+  <div class="passos">
+    <article class="passo">
+      <header><span class="n">1</span><h3>Validador: as regras do molde</h3></header>
+      <div class="quem"><span class="tag vigia">O programa</span><p>Logo depois do roteiro, confere o que tem regra fixa: tamanho da fala, tipo de gancho, manchete curta, fonte em cada número, palavras proibidas, convite no fim.</p></div>
+      <p class="porque"><span>Barra?</span>Sim. Reprovou, o roteiro volta. No radar-viral, se reprovar duas vezes, o vídeo do dia não sai.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">2</span><h3>Crítico: o roteiro prende?</h3></header>
+      <div class="quem"><span class="tag ia">A IA</span><p>Dá nota a cada parte do roteiro, como um editor exigente. No r7ex passa com gancho 8 e média 7,5; no rtex, tese 8, média 7,2 e nenhum bloco abaixo de 6.</p></div>
+      <p class="porque"><span>Barra?</span>Sim, até 3 rodadas de reescrita. Depois disso segue marcado como sugestão, para você decidir.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">3</span><h3>QA técnico (controle de qualidade): o vídeo saiu inteiro?</h3></header>
+      <div class="quem"><span class="tag vigia">O programa</span><p>Depois de gerar o arquivo, tira uma folha com quadros do vídeo, como um álbum de fotos, e procura tela vazia, imagem parada, texto cortado, rosto errado, som baixo ou alto demais.</p></div>
+      <p class="porque"><span>Barra?</span>Sim. É defeito de máquina, não de gosto. No explicavideos existe também o QA viral, que julga se os 3 primeiros segundos param quem rola o feed.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">4</span><h3>Revisor independente: eu pararia de rolar?</h3></header>
+      <div class="quem"><span class="tag ia">A IA nova</span><p>Uma IA que não escreveu nada olha os quadros do vídeo como um espectador: entende? para no feed? a manchete diz o que acontece?</p></div>
+      <p class="porque"><span>Barra?</span>Aprova, aprova com sugestão ou para com o motivo. Toda reprovação, e toda crítica do Nei, fica registrada para ver se o revisor está concordando demais.</p>
+    </article>
+  </div>
+
+  <div class="tabela-wrap">
+  <table class="tabela">
+    <thead><tr><th></th><th>Validador</th><th>Crítico</th><th>Você aprova</th><th>QA técnico</th><th>Revisor</th></tr></thead>
+    <tbody>
+      <tr><th>rtexd</th><td>—</td><td>—</td><td>se quiser</td><td>—</td><td>clareza e fatos, em revisões separadas</td></tr>
+      <tr><th>r7ex</th><td>✓ 7 partes, tamanho, gancho</td><td>✓ gancho 8, média 7,5</td><td>avatar</td><td>✓ folha de quadros</td><td>✓ aprova, sugere ou para</td></tr>
+      <tr><th>rtex</th><td>✓ gancho, prova, um tema</td><td>✓ tese 8, média 7,2</td><td>avatar</td><td>✓ 16 quadros</td><td>✓ folha + medições</td></tr>
+      <tr><th>rtexjp</th><td>✓ regras do molde</td><td>—</td><td>roteiro</td><td>✓ + portão de beleza</td><td>✓ nota de 0 a 10</td></tr>
+      <tr><th>refazvideo</th><td>✓ render estrito</td><td>—</td><td>storyboard</td><td>✓ 11 quadros</td><td>—</td></tr>
+      <tr><th>explicavideos</th><td>✓ plano, chamada, visual</td><td>✓ crítico da chamada; o do gancho ainda em teste</td><td>avatar</td><td>✓ tela vazia, tremida</td><td>✓ QA viral dos 3 primeiros segundos</td></tr>
+      <tr><th>radar-viral</th><td>✓ citação existe, números, aviso</td><td>—</td><td>— automático</td><td>—</td><td>—</td></tr>
+      <tr><th>eventosextremos</th><td>✓ tom, duração</td><td>—</td><td>— automático</td><td>—</td><td>—</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="sub">O que a tabela mostra: os sistemas que nascem de um pedido seu têm mais camadas. Os automáticos se apoiam no validador e na fonte mostrada na tela.</p>
+</div></section>
+
+<!-- ========== QUESTÕES IMPORTANTES ========== -->
+<section id="importantes"><div class="wrap">
+  <p class="kicker">Questões importantes</p>
+  <h2>Duas perguntas antes de escolher</h2>
+  <div class="questao" id="qual">
+  <h3 class="q-tit"><span>1</span>Qual sistema eu uso para o meu pedido?</h3>
+  <p class="sub">Comece pelo que você tem na mão. A entrada escolhe o sistema quase sempre.</p>
+  <div class="duas">
+    <div class="bloco">
+      <h3>Tenho uma ideia ou opinião</h3>
+      <ul class="lista sim">
+        <li><div><strong>Só quero o texto bem dito:</strong><span>rtexd.</span></div></li>
+        <li><div><strong>É uma tese que precisa viralizar:</strong><span>r7ex.</span></div></li>
+        <li><div><strong>É um método em passos:</strong><span>rtex, ou rtexjp se não quiser gastar avatar.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>Tenho um material</h3>
+      <ul class="lista sim">
+        <li><div><strong>Um projeto, um link, uma notícia:</strong><span>explicavideos.</span></div></li>
+        <li><div><strong>Um vídeo de outra pessoa:</strong><span>refazvideo.</span></div></li>
+        <li><div><strong>Quero todo dia, sem pedir:</strong><span>radar-viral (nicho) ou eventosextremos (clima).</span></div></li>
+      </ul>
+    </div>
+  </div>
+  <p class="analogia"><b>Como no dia a dia:</b> na cozinha, é o ingrediente que decide a panela. Ninguém frita ovo na panela de pressão.</p>
+  </div>
+
+  <div class="questao" id="sozinho">
+  <h3 class="q-tit"><span>2</span>Por que tanta conferência, se a IA já escreveu bem?</h3>
+  <p class="sub">Porque cada conferência pega um erro diferente, e quem escreveu é o pior juiz do próprio texto.</p>
+  <div class="duas">
+    <div class="bloco">
+      <h3>Antes do avatar, é barato</h3>
+      <p>Barrar um gancho fraco no roteiro custa segundos. Descobrir depois do avatar pronto custa o avatar inteiro e horas de espera.</p>
+    </div>
+    <div class="bloco">
+      <h3>Depois do render, é o espectador</h3>
+      <p>O programa acha defeito de máquina. A IA nova acha o que um espectador sentiria: "não entendi", "não pararia aqui". Uma não substitui a outra.</p>
+    </div>
+  </div>
+  <p class="analogia"><b>Como no dia a dia:</b> o autor de um livro não revisa a própria prova. O revisor vê a vírgula, o editor vê se a história prende.</p>
+  </div>
+</div></section>
+
+<!-- ========== ANTES DE INSTALAR ========== -->
+<section id="precisa"><div class="wrap">
+  <p class="kicker">Antes de instalar</p>
+  <h2>O que você precisa ter, e o que o mapa não promete</h2>
+  <div class="duas">
+    <div class="bloco">
+      <h3>Você precisa de</h3>
+      <ul class="lista sim">
+        <li><div><strong>O Claude Code ou o Codex.</strong><span>São IAs que leem projetos e rodam programas no seu computador, sempre pedindo licença. Funcionam pela assinatura do Claude ou do ChatGPT.</span></div></li>
+        <li><div><strong>Para o rtexd, só isso.</strong><span>Ele escreve texto. Não precisa de avatar nem de computador potente.</span></div></li>
+        <li><div><strong>Para vídeo com rosto, uma conta no HeyGen.</strong><span>Seis dos oito sistemas usam esse avatar. O rtexjp troca o avatar por um personagem desenhado.</span></div></li>
+        <li><div><strong>Para os sistemas de vídeo, um computador mais forte.</strong><span>Montar o vídeo pede programas instalados e, no rtexjp e nos automáticos, placa de vídeo (GPU). A sua IA diz o que falta antes de instalar.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>O mapa não promete</h3>
+      <ul class="lista">
+        <li><div><strong>Instalar os oito de uma vez.</strong><span>Cada sistema tem o seu repositório. Comece por um.</span></div></li>
+        <li><div><strong>Publicar sem você.</strong><span>Só os automáticos publicam sozinhos, porque você ligou o relógio deles.</span></div></li>
+        <li><div><strong>Ser a única forma certa.</strong><span>É o jeito que o INEMA usa hoje. Adapte ao seu canal.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ========== NA PRÁTICA ========== -->
+<section id="comecar"><div class="wrap"><div class="col">
+  <p class="kicker">Na prática</p>
+  <h2>Para começar, cole este pedido na sua IA</h2>
+  <ol class="tres">
+    <li><p>Abra o <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a> ou o <a href="https://developers.openai.com/codex" target="_blank" rel="noopener">Codex</a> numa pasta sua.</p></li>
+    <li><p>Cole o pedido. A IA lê o mapa, pergunta que vídeo você quer e diz qual sistema serve.</p></li>
+    <li><p>Se for só a fala, ela escreve no jeito do rtexd na hora. Se for vídeo, diz o que instalar e espera o seu sim.</p></li>
+  </ol>
+  <div class="pedido">
+    <div class="pedido-barra">
+      <p>O texto é para a IA. Você não precisa entender, só copiar.</p>
+      <button class="btn" id="copiar" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
+    </div>
+<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/rtexd (o README, o SKILL.md e a pasta references). Depois me pergunte que vídeo eu quero fazer, o que eu tenho na mão (ideia, opinião, link, projeto, vídeo de referência) e se quero um vídeo por vez ou todo dia. Me diga, em linguagem simples, qual dos oito sistemas do mapa serve, quais etapas ele tem e quais conferências o vídeo vai atravessar. Se eu quiser só a fala, escreva agora seguindo o SKILL.md do rtexd: a novidade, o problema concreto na minha vida e a saída prática, separando opinião de fato. Não instale nem mude nada no meu computador antes do meu sim.</pre>
+  </div>
+  <span class="vh" id="aviso" role="status" aria-live="polite"></span>
+  <div class="cartoes3">
+    <div class="bloco"><h3>Quer só entender, sem instalar?</h3><p class="mut">Os fluxos animados acima são a explicação inteira. Assista cada um até o fim e veja a tabela das conferências.</p></div>
+    <div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador. O rtexd é uma pasta com as regras da fala, guardada no GitHub (o repositório): <a href="https://github.com/inematds/rtexd" target="_blank" rel="noopener">github.com/inematds/rtexd</a>. Cada sistema do mapa tem o seu repositório, citado no README, a página técnica do projeto.</p></div>
+    <div class="bloco"><h3>É técnico?</h3><p class="mut">Os passos com comandos de cada sistema e onde cada conferência roda estão no <a href="https://github.com/inematds/rtexd#readme" target="_blank" rel="noopener">README</a>.</p></div>
+  </div>
+</div></div></section>
+
+<!-- ========== VÍDEOS ========== -->
+<section id="video"><div class="wrap">
+  <p class="kicker">Vídeos</p>
+  <h2>Prefere ver? Exemplos feitos por estes sistemas</h2>
+  <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
+  <p class="sub">O vídeo explicativo deste mapa entra aqui quando for publicado. Enquanto isso, veja dois reels de verdade:</p>
+  <div class="videos">
+    <figure class="short"><a href="https://www.youtube.com/watch?v=vLOgLCVs7gg" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/vLOgLCVs7gg/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></a><figcaption>Um reel do rtex (versão de 05/11)</figcaption></figure>
+    <figure class="short"><a href="https://www.youtube.com/watch?v=AZEZK1YgF98" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/AZEZK1YgF98/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></a><figcaption>Um reel do rtexjp (paleta antiga)</figcaption></figure>
+  </div>
+</div></section>
+
+<!-- ========== MEDIDO ========== -->
+<section id="prova"><div class="wrap">
+  <p class="kicker">Medido</p>
+  <h2>Medido na produção de verdade</h2>
+  <div class="numeros">
+    <div class="numero"><b>172</b><span>revisões independentes de 125 reels do r7ex de 31/10 a 30/11/2026: 149 aprovaram e 23 mandaram corrigir antes de sair.</span></div>
+    <div class="numero"><b>52</b><span>revisões de 28 vídeos do refazvideo desde 17/11/2026: 7 aprovaram e 45 mandaram o vídeo voltar para correção. É o revisor fazendo o trabalho dele.</span></div>
+    <div class="numero"><b>173</b><span>entregas do radar-viral desde 10/11/2026: 91 publicadas, 60 na fila do canal, 22 nas redes.</span></div>
+    <div class="numero"><b>276</b><span>edições do eventosextremos de 09/10 a 30/11/2026.</span></div>
+  </div>
+  <p class="sub">Contagens tiradas do registro do revisor, do histórico do radar-viral e das pastas de edição em 30/11/2026.</p>
+</div></section>
+
+<!-- ========== PERGUNTAS ========== -->
+<section id="perguntas"><div class="wrap"><div class="col">
+  <p class="kicker">Perguntas</p>
+  <h2>Perguntas antes de começar</h2>
+  <div class="faq">
+    <details><summary>Preciso programar?</summary><p>Não. Você cola o pedido e a sua IA lê o mapa, escolhe o sistema com você e explica cada passo. Você só diz sim.</p></details>
+    <details><summary>Custa alguma coisa?</summary><p>O mapa e o rtexd são grátis e abertos. Vídeo com avatar usa a sua conta do HeyGen. O rtexjp não paga serviço, mas precisa de computador com placa de vídeo.</p></details>
+    <details><summary>O rtexd faz o vídeo?</summary><p>Não. Ele escreve a fala. O vídeo sai do explicavideos, ou de um reel quando o formato pedido for esse.</p></details>
+    <details><summary>Qual a diferença entre r7ex e rtex?</summary><p>O r7ex é mais curto e emocional, em 7 etapas de gatilho, para uma tese. O rtex ensina um método em peças e termina pedindo a sua opinião.</p></details>
+    <details><summary>Posso usar a minha voz e o meu rosto?</summary><p>Sim. Os sistemas vêm com o Nei, mas o avatar e a voz se trocam na configuração de cada um, explicada no README (a página técnica) do sistema. No rtexjp, o personagem desenhado também.</p></details>
+    <details><summary>Preciso do bot do Telegram?</summary><p>Não. No INEMA, alguns sistemas também recebem pedidos por um bot do Telegram, mas tudo funciona pedindo à sua IA no computador.</p></details>
+  </div>
+</div></div></section>
+
+<!-- ========== FECHO ========== -->
+<section class="fecho"><div class="wrap">
+  <h2>E você: qual vídeo está parado esperando o formato certo?</h2>
+  <p>Venha contar e ver outros kits grátis no <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, direto na internet.</p>
+  <div class="cta"><a class="btn" href="#comecar">Ir para o pedido</a></div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Rodapé">
+    <span>Mapa dos vídeos INEMA · rtexd</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/rtexd" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+
+<script>
+(function(){
+  /* tema: sai do topo e vai para o rodapé */
+  var K='rtexd-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? 'Tema escuro' : 'Tema claro'; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  /* copiar o pedido: cópia direta primeiro (funciona com a página aberta como arquivo), depois a área de transferência */
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent='Copiado'; av.textContent='Pedido copiado.'; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent='Selecione o texto e copie'; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);   /* se o navegador não responder, deixa o texto selecionado */
+    }else{ falhou(); }
+  });
+})();
+</script>
+<script>
+/* Diagramas: um único loop rAF, pausado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MOVE=650, PAUSA_FIM=1600;
+  var LBL={pausar:'Pausar',repetir:'Repetir'};
+  var diags=[].slice.call(document.querySelectorAll('[data-diag]')).map(function(el){
+    var svg=el.querySelector('svg'),nds=[].slice.call(svg.querySelectorAll('.nd')),tok=svg.querySelector('.tok'),ring=svg.querySelector('.ring'),ping=svg.querySelector('[data-ping]'),btn=el.querySelector('[data-btn]');
+    var pts=nds.map(function(n){var m=/translate\(([\d.]+),([\d.]+)\)/.exec(n.getAttribute('transform'));return{x:+m[1],y:+m[2]+28,dw:+(n.getAttribute('data-dwell')||900),ck:(n.getAttribute('data-checks')||'').split('|').filter(Boolean),pref:n.getAttribute('data-pref')||''}});
+    var tl=[],acc=0;pts.forEach(function(p,i){if(i>0){tl.push({k:'m',a:i-1,b:i,t0:acc,t1:acc+MOVE});acc+=MOVE}tl.push({k:'d',i:i,t0:acc,t1:acc+p.dw});acc+=p.dw});
+    var d={el:el,nds:nds,tok:tok,ring:ring,ping:ping,btn:btn,pts:pts,tl:tl,total:acc+PAUSA_FIM,t:0,vis:false,play:!reduz,fim:false};
+    btn.onclick=function(){if(d.fim||reduz){d.t=0;d.fim=false;d.play=true}else d.play=!d.play;btn.textContent=d.play?LBL.pausar:LBL.repetir;if(reduz&&d.play)reduzFinal(d,true);kick()};
+    if(reduz){btn.textContent=LBL.repetir;reduzFinal(d)}else desenha(d,0);
+    return d});
+  function reduzFinal(d,toca){if(toca){d.play=true;return}var p=d.pts[d.pts.length-1];d.nds.forEach(function(n){n.classList.add('on')});d.tok.setAttribute('cx',p.x);d.tok.setAttribute('cy',p.y);d.ping.textContent='';d.play=false}
+  function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+  function desenha(d,t){
+    var seg=null;for(var i=0;i<d.tl.length;i++){if(t>=d.tl[i].t0&&t<d.tl[i].t1){seg=d.tl[i];break}}
+    var x,y,ativo,txt='',anel=0;
+    if(!seg){var p=d.pts[d.pts.length-1];x=p.x;y=p.y;ativo=d.pts.length-1}
+    else if(seg.k==='m'){var a=d.pts[seg.a],b=d.pts[seg.b],f=ease((t-seg.t0)/(seg.t1-seg.t0));x=a.x;y=a.y+(b.y-a.y)*f;ativo=seg.a}
+    else{var q=d.pts[seg.i];x=q.x;y=q.y;ativo=seg.i;if(q.ck.length){var fr=(t-seg.t0)/(seg.t1-seg.t0),k=Math.min(q.ck.length-1,Math.floor(fr*q.ck.length));txt=q.pref+' '+q.ck[k];anel=(fr*q.ck.length)%1}}
+    d.nds.forEach(function(n,j){n.classList.toggle('on',j<=ativo)});
+    d.tok.setAttribute('cx',x);d.tok.setAttribute('cy',y);
+    d.ring.setAttribute('cx',x);d.ring.setAttribute('cy',y);d.ring.setAttribute('r',10+anel*22);d.ring.style.opacity=anel?(1-anel)*.8:0;
+    d.ping.textContent=txt;
+  }
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){diags.forEach(function(d){if(d.el===e.target)d.vis=e.isIntersecting})});kick()},{threshold:.15}):null;
+  diags.forEach(function(d){if(io)io.observe(d.el);else d.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&diags.some(function(d){return d.vis&&d.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult);ult=now;var algum=false;
+    diags.forEach(function(d){if(!d.vis||!d.play)return;algum=true;d.t+=dt;if(d.t>=d.total){d.t=0}desenha(d,d.t)});
+    if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>

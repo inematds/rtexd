@@ -1,5 +1,9 @@
 # rtexd — roteiro direto de reel no jeito do Nei
 
+[![Mapa dos vídeos INEMA](guia/assets/banner.jpg)](https://inematds.github.io/rtexd/guia/)
+
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
+
 ## O que é
 
 O rtexd é uma skill de **roteiro**, não um motor de vídeo. Ele recebe um tema ou uma opinião do Nei e escreve a fala de um reel que um leigo entende de primeira, seguindo uma lógica em três tempos:
@@ -11,6 +15,29 @@ O rtexd é uma skill de **roteiro**, não um motor de vídeo. Ele recebe um tema
 Nasceu em 29/11/2026, de uma crítica do Nei: um roteiro sobre os apps do Claude virou lista técnica. A crítica, a fala original e o texto aprovado estão em [references/estilo-nei.md](references/estilo-nei.md). As regras estão em [SKILL.md](SKILL.md).
 
 Este repositório também guarda o **mapa dos sistemas de vídeo do INEMA**: o que cada um faz, as etapas e onde entram as revisões (abaixo).
+
+## 📖 Guia de uso
+
+Guia completo (o mapa dos 8 sistemas, com o fluxo animado de cada um e as conferências): **https://inematds.github.io/rtexd/guia/**
+
+🎬 Vídeo: entra no guia quando o explicativo for publicado.
+
+## Como começar
+
+Abra o Claude Code ou o Codex numa pasta sua e cole:
+
+> Leia o repositório https://github.com/inematds/rtexd (o README, o SKILL.md e a pasta references). Depois me pergunte que vídeo eu quero fazer, o que eu tenho na mão (ideia, opinião, link, projeto, vídeo de referência) e se quero um vídeo por vez ou todo dia. Me diga, em linguagem simples, qual dos oito sistemas do mapa serve, quais etapas ele tem e quais conferências o vídeo vai atravessar. Se eu quiser só a fala, escreva agora seguindo o SKILL.md do rtexd: a novidade, o problema concreto na minha vida e a saída prática, separando opinião de fato. Não instale nem mude nada no meu computador antes do meu sim.
+
+Onde baixar: não há instalador. O repositório é https://github.com/inematds/rtexd.
+
+---
+
+## Instalação técnica
+
+- Pré-requisito: Claude Code ou Codex. O rtexd é só texto (`SKILL.md` + `references/`), sem dependências.
+- Instalar como skill no Claude Code: `git clone https://github.com/inematds/rtexd ~/projetos/rtexd && ln -s ~/projetos/rtexd ~/.claude/skills/rtexd`.
+- Usar: `/rtexd <tema>`.
+- Teste: não há suíte; a conferência é a revisão de clareza e a factual descritas no `SKILL.md`.
 
 ## Onde fica e como é carregado
 
@@ -47,7 +74,9 @@ Este repositório também guarda o **mapa dos sistemas de vídeo do INEMA**: o q
 | **refazvideo** | Refaz um vídeo de terceiro como explicativo seu, sem citar a fonte | Assunto + URL da referência | Explicativo com as telas da referência | Nei real (HeyGen) | Nei (sessão) |
 | **explicavideos** | Vídeo explicativo de projeto, guia ou notícia, com material real e capítulos | Fonte, projeto ou link | 16:9 e/ou 9:16, inclusive longo | Nei real (HeyGen) | Nei (sessão ou `/explicavideo`) e o radar-oportunidades |
 | **radar-viral** | 5 radares de nicho (finanças, saúde, direito, contabilidade, futebol): o que os maiores canais disseram, com fonte | Vídeos dos canais do nicho | 1 vídeo 9:16 por dia por nicho; 16:9 longo no fim de semana | Nei real (HeyGen); se falhar, foto + voz local | Timer, sozinho |
-| **eventosextremos** | Alerta de clima em "sala de crise": mapa 3D com dados reais e fonte na tela | INMET, satélite, Open-Meteo, vídeos do dia | 9:16 curto (lives10 + Instagram/TikTok) | Nei real (HeyGen); se falhar, versão só mapa | Timer, 7 rodadas por dia |
+| **eventosextremos** | Alerta de clima em "sala de crise": mapa 3D com dados reais e fonte na tela | INMET, satélite, Open-Meteo, vídeos do dia | 9:16 curto (lives10 + Instagram/TikTok) | Nei real (HeyGen); se falhar, versão só mapa | Timer, 6 rodadas por dia |
+
+Repositórios: [r7ex](https://github.com/inematds/r7ex) · [rtex](https://github.com/inematds/rtex) · [rtexjp](https://github.com/inematds/rtexjp) · [refazvideo](https://github.com/inematds/refazvideo) · [explicavideos](https://github.com/inematds/explicavideos) · radar-viral = [finviral](https://github.com/inematds/finviral), [saudeviral](https://github.com/inematds/saudeviral), [advviral](https://github.com/inematds/advviral), [contaviral](https://github.com/inematds/contaviral), [futviral](https://github.com/inematds/futviral) (o orquestrador `radar-viral` é local) · [eventosextremospub](https://github.com/inematds/eventosextremospub).
 
 ## O fluxo comum
 
@@ -119,7 +148,7 @@ Onde cada sistema tem cada uma:
 | **rtex** | `checar`: gancho, prova ≤ 20 s, "não é culpa sua", um tema | Tese ≥ 8, média ≥ 7,2, nenhum bloco < 6 | `APROVADO_HEYGEN` (o `/rtex` já vale) | `qa` + folha de 16 quadros | Revisor independente com a folha + `qa.json` |
 | **rtexjp** | `checar` | — | Aprovação do roteiro (na sessão) | `qa` + portão de beleza + contact sheet | `claude -p` com nota 0–10 de "pararia de rolar?" |
 | **refazvideo** | Render v2 estrito | — | Storyboard: "pode fazer" | Folha de 11 quadros (rosto alheio, texto cortado) | — |
-| **explicavideos** | Portões do plano, da chamada e do visual | Crítico do gancho em modo sombra (não barra ainda) | O `/explicavideo` vale como OK | `qa_tecnico` (tela vazia, parada, tremida) | `qa_viral`: 3 leituras do apelo nos 3 primeiros segundos, reprova |
+| **explicavideos** | Portões do plano, da chamada e do visual | Crítico da chamada (barra desde 28/11); o do gancho ainda em modo sombra | O `/explicavideo` vale como OK | `qa_tecnico` (tela vazia, parada, tremida) | `qa_viral`: 3 leituras do apelo nos 3 primeiros segundos, reprova |
 | **radar-viral** | `checar.py`: cada trecho existe na transcrição, números por extenso, CTA, "não é recomendação"; reprova duas vezes → não sai | — | — (automático) | — | — |
 | **eventosextremos** | Portões de tom: "você", sem "segue o canal", sem a palavra morte, < 3 min | — | — (automático) | — | — |
 
