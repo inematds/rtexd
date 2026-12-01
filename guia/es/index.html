@@ -110,6 +110,15 @@
   .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}            /* a IA: outra peça, outra cor */
   .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
   .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+  .tenta{border-top:1px solid var(--line);padding-top:12px;font-size:.97rem}
+  .tenta span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta);background:var(--fill);padding:.3em .5em;border-radius:5px;margin-right:.6em}
+  .fdiag{margin:34px auto 0;max-width:460px}
+  .fluxo-t{font:700 1.1rem Sora,sans-serif;letter-spacing:.01em;word-spacing:.12em;margin-bottom:12px}
+  .fluxo-svg{display:block;width:100%;height:auto}
+  .fluxo-leg{color:var(--mut);font-size:.95rem;margin-top:10px}
+  .fdiags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:10px}
+  .fdiags .fdiag{margin-top:24px}
+  @media (max-width:900px){.fdiags{grid-template-columns:1fr}}
   .ph-passo{aspect-ratio:4/3}
   .dica{grid-column:1/-1;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px}
   .dica b{font-family:Sora,sans-serif;font-weight:600}
@@ -226,6 +235,8 @@
   .jeito .origem{margin-top:auto;color:var(--mut);font-size:.88rem}
   .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
   .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash);color:var(--txt)}
+  .arraste{display:none;color:var(--mut);font-size:.9rem;margin:18px 0 -10px}
+  @media (max-width:640px){.arraste{display:block}}
   .tabela-wrap{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:14px}
   .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
   .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
@@ -362,7 +373,7 @@
     <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
   </span>
   <nav class="menu" aria-label="Secciones">
-    <a href="#jeitos">Los 8 sistemas</a><a href="#revisoes">Revisiones</a><a href="#importantes">Cuál usar</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a>
+    <a href="#jeitos">Los 8 sistemas</a><a href="#passos">8 fases</a><a href="#revisoes">Revisiones</a><a href="#bots">Bots</a><a href="#importantes">Cuál usar</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a>
   </nav>
   <span class="lang" aria-label="Idioma">
     <a href="../">PT</a> <a href="../en/">EN</a> <a class="on" aria-current="true" href="./">ES</a>
@@ -433,39 +444,119 @@
 <section id="passos"><div class="wrap">
   <figure class="largo topo-sec"><img src="../assets/banner-grade-es.jpg" alt="El guion, los reels virales, los explicativos, los radares diarios, el clima en vivo y las revisiones" loading="lazy" width="1400" height="788"></figure>
   <hr class="risco">
-  <p class="kicker">Cómo funciona</p>
-  <h2>Todo video pasa por las mismas 5 fases</h2>
-  <p class="sub">Lo que cambia de un sistema a otro es la entrada, el formato y cuántos controles hace.</p>
+ <p class="kicker">Cómo funciona</p>
+  <h2>Todo video pasa por 8 fases</h2>
+  <p class="sub">Son ocho, siempre en el mismo orden. Lo que cambia de un sistema a otro es la entrada, el formato y cuántas revisiones hace. En cada fase dice dónde el sistema vuelve a intentar y cuántas veces.</p>
   <div class="passos">
     <article class="passo">
       <header><span class="n">1</span><h3>La entrada</h3></header>
-      <div class="quem"><span class="tag">Tú</span><p>Das un tema, una tesis, un enlace, un video de referencia. En los automáticos, la entrada la da el reloj: la fuente es el YouTube del nicho o los datos del clima.</p></div>
-      <p class="porque"><span>Por qué</span>La entrada decide el sistema. Un tema se vuelve reel, un enlace se vuelve explicativo, un dato se vuelve alerta.</p>
+      <div class="quem"><span class="tag">Tú</span><p>Das un tema, una tesis, un enlace, un video de referencia. En los automáticos, quien da la entrada es el reloj: la fuente es el YouTube del nicho o los datos del clima.</p></div>
+      <p class="porque"><span>Por qué</span>La entrada decide el sistema. Un tema se vuelve reel, un enlace se vuelve video explicativo, un dato se vuelve alerta.</p>
     </article>
     <article class="passo">
-      <header><span class="n">2</span><h3>El guion hablado</h3></header>
+      <header><span class="n">2</span><h3>El guion</h3></header>
       <div class="quem"><span class="tag ia">La IA</span><p>Investiga, verifica los números en la fuente y escribe el guion según el molde del sistema.</p></div>
-      <p class="porque"><span>Por qué</span>El guion es lo que la persona escucha. Si no lo entiende a la primera, ningún recurso visual lo salva.</p>
+      <p class="porque"><span>Por qué</span>El guion es lo que la persona escucha. Si no lo entiende a la primera, ningún visual lo salva.</p>
     </article>
     <article class="passo">
-      <header><span class="n">3</span><h3>Los controles antes del gasto</h3></header>
-      <div class="quem"><span class="tag vigia">El programa</span><p>Revisa las reglas del molde: extensión, gancho, fuente en cada número.</p></div>
-      <div class="quem"><span class="tag ia">La IA</span><p>Le pone nota al guion. Solo pasa el que alcanza la nota mínima.</p></div>
-      <div class="quem"><span class="tag">Tú</span><p>Apruebas el avatar cuando el sistema lo pide. En INEMA, quien hace el pedido por el bot de Telegram (un robot de chat que dispara la producción) ya aprueba en el mismo pedido. No necesitas ese bot para usar el mapa.</p></div>
-      <p class="porque"><span>Por qué</span>El avatar cuesta tiempo y créditos. Frenar aquí un guion flojo es barato; rehacerlo después, no.</p>
+      <header><span class="n">3</span><h3>Las revisiones antes del gasto</h3></header>
+      <div class="quem"><span class="tag vigia">El programa</span><p>Verifica las reglas del molde: tamaño, gancho, fuente en cada número.</p></div>
+      <div class="quem"><span class="tag ia">La IA</span><p>Le pone nota al guion. Solo pasa el que tiene la nota mínima.</p></div>
+      <p class="tenta"><span>Intentos</span>El validador deja corregir hasta 3 veces; el crítico, hasta 3 rondas (en rtex pedido al bot, hasta 5). Después de la 3.ª ronda la nota deja de subir (medido en 829 críticas del r7ex, hasta el 18/11/2026): sigue la mejor versión sin bloqueo, marcada como sugerencia para que tú decidas, o el pedido se detiene.</p>
+      <p class="porque"><span>Por qué</span>El avatar cuesta tiempo y crédito. Frenar un guion débil aquí es barato; rehacerlo después, no.</p>
     </article>
     <article class="passo">
-      <header><span class="n">4</span><h3>El video</h3></header>
-      <div class="quem"><span class="tag vigia">El programa</span><p>Envía el guion a HeyGen (o a una voz generada en la computadora), espera el avatar, arma imágenes, subtítulos y sonido y genera el archivo final (el render).</p></div>
-      <p class="porque"><span>Por qué</span>Esta parte tarda de minutos a horas y no necesita que nadie esté mirando.</p>
+      <header><span class="n">4</span><h3>El avatar</h3></header>
+      <div class="quem"><span class="tag">Tú</span><p>Apruebas el avatar cuando el sistema lo pide. En INEMA, quien hace el pedido por el bot de Telegram (un robot de chat que inicia la producción) ya lo aprueba en el mismo pedido.</p></div>
+      <div class="quem"><span class="tag vigia">El programa</span><p>Envía el guion al estudio de HeyGen, que graba el avatar. En rtexjp, la voz se genera en la propia computadora.</p></div>
+      <p class="porque"><span>Por qué</span>Es la única fase que gasta crédito. Por eso va después de las revisiones.</p>
     </article>
     <article class="passo">
-      <header><span class="n">5</span><h3>Los controles finales y la entrega</h3></header>
-      <div class="quem"><span class="tag vigia">El programa</span><p>Revisa el video terminado: pantalla vacía, texto cortado, sonido.</p></div>
+      <header><span class="n">5</span><h3>La espera y el vigilante</h3></header>
+      <div class="quem"><span class="tag vigia">El vigilante</span><p>Un programa que despierta cada 5 minutos, mira si el avatar está listo y lo descarga. Nadie tiene que quedarse mirando: de minutos a horas.</p></div>
+      <div class="quem"><span class="tag vigia">El continua</span><p>Cuando el pedido se sale del camino de siempre (publicar ahora, otro grupo), la sesión deja una nota con lo que falta. Cuando el avatar está listo, el vigilante abre una IA nueva que lee solo la nota y termina el trabajo.</p></div>
+      <p class="tenta"><span>Intentos</span>En explicavideos, la descarga del avatar se intenta hasta 4 veces, con 5 minutos entre ellas. En r7ex, si la espera pasa de 6 horas, el video se detiene y el aviso llega a Telegram. En continua, cada paso tiene 2 intentos y la espera llega hasta 8 horas.</p>
+      <p class="porque"><span>Por qué</span>Nadie tiene que dejar la computadora abierta esperando.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">6</span><h3>El montaje</h3></header>
+      <div class="quem"><span class="tag vigia">El programa</span><p>Une avatar, imágenes, capturas de la fuente, subtítulos y sonido y genera el archivo final (el render).</p></div>
+      <p class="tenta"><span>Intentos</span>Si faltó memoria o se agotó el tiempo, vuelve a intentar 2 veces, esperando 10 y luego 20 minutos. En explicavideos, el montaje estricto tiene hasta 5 intentos.</p>
+      <p class="porque"><span>Por qué</span>La máquina se comparte con otros videos. Una falla pasajera no debe convertirse en aviso.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">7</span><h3>Las revisiones finales</h3></header>
+      <div class="quem"><span class="tag vigia">El programa</span><p>Revisa el video listo: pantalla vacía, texto cortado, sonido.</p></div>
       <div class="quem"><span class="tag ia">La IA</span><p>Una IA nueva, que no escribió nada, lo mira como espectador y lo aprueba o lo detiene.</p></div>
-      <p class="porque"><span>Por qué</span>Quien escribió no ve su propio error. Después de esto, el video entra en la cola del canal, que publica a la hora programada.</p>
+      <p class="tenta"><span>Intentos</span>Si el revisor da error, se vuelve a llamar hasta 3 veces. Si lo rechaza, el video se detiene y el motivo llega a Telegram; una vez corregido, vuelve al montaje (es el bucle punteado del dibujo). En explicavideos, del 3.er intento en adelante, con nota 6 o más publica y avisa.</p>
+      <p class="porque"><span>Por qué</span>Quien escribió no ve su propio error.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">8</span><h3>La cola y las redes</h3></header>
+      <div class="quem"><span class="tag vigia">El programa</span><p>Pone el video en la cola del canal, que lo publica en YouTube en el horario fijado del canal. El enlace también va al grupo gratuito de Telegram. El clima va además a Instagram y TikTok.</p></div>
+      <div class="quem"><span class="tag">Tú</span><p>Recibes en el bot el video y el aviso "Terminé".</p></div>
+      <p class="tenta"><span>Intentos</span>La cola intenta publicar 2 veces. Después de eso, el elemento queda marcado con error y llega el aviso.</p>
+      <p class="porque"><span>Por qué</span>Publicar con intervalos le da a cada video su tiempo para ser visto.</p>
     </article>
   </div>
+  <div class="fdiag">
+    <h3 class="fluxo-t">Las 8 fases en un solo dibujo</h3>
+<svg xmlns="http://www.w3.org/2000/svg" class="fluxo-svg" viewBox="0 0 420 995" role="img" aria-labelledby="t-geral" font-family="Inter,system-ui,sans-serif"><title id="t-geral">Las 8 fases de cada video, con los intentos</title><defs><marker id="ma-geral" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a97a8"/></marker><marker id="mb-geral" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c96a55"/></marker><marker id="mc-geral" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#23775a"/></marker></defs>
+<rect x="1" y="1" width="418" height="993" rx="14" fill="#ffffff" stroke="#dfe3ea"/>
+<rect x="60.0" y="20.0" width="300" height="60.4" rx="9" fill="#24578f"/>
+<text x="210.0" y="45.9" text-anchor="middle" fill="#fff" fill-opacity="1" font-size="15" font-weight="700">1. La entrada</text>
+<text x="210.0" y="65.0" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="13.5" font-weight="400">(tema, link, video o el reloj)</text>
+<line x1="210" y1="80.4" x2="210" y2="104.4" stroke="#8a97a8" stroke-width="2" marker-end="url(#ma-geral)"/>
+<rect x="60.0" y="106.4" width="300" height="60.4" rx="9" fill="#24578f"/>
+<text x="210.0" y="132.2" text-anchor="middle" fill="#fff" fill-opacity="1" font-size="15" font-weight="700">2. El guion</text>
+<text x="210.0" y="151.4" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="13.5" font-weight="400">(investigación y texto)</text>
+<line x1="210" y1="166.8" x2="210" y2="190.8" stroke="#8a97a8" stroke-width="2" marker-end="url(#ma-geral)"/>
+<path d="M60.0,237.5 h-22 v-29.0 h19" fill="none" stroke="#c96a55" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#mb-geral)"/>
+<text x="60.0" y="186.8" fill="#c96a55" font-size="12.5" font-weight="700">intenta hasta 3 rondas</text>
+<rect x="60.0" y="192.8" width="300" height="60.4" rx="9" fill="#24578f"/>
+<text x="210.0" y="218.7" text-anchor="middle" fill="#fff" fill-opacity="1" font-size="15" font-weight="700">3. Revisión antes del gasto</text>
+<text x="210.0" y="237.8" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="13.5" font-weight="400">(validador y crítico)</text>
+<line x1="210" y1="253.2" x2="210" y2="277.2" stroke="#8a97a8" stroke-width="2" marker-end="url(#ma-geral)"/>
+<rect x="60.0" y="279.2" width="300" height="60.4" rx="9" fill="#23775a"/>
+<text x="210.0" y="305.1" text-anchor="middle" fill="#fff" fill-opacity="1" font-size="15" font-weight="700">4. El avatar</text>
+<text x="210.0" y="324.2" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="13.5" font-weight="400">(estudio HeyGen o voz en la computadora)</text>
+<line x1="210" y1="339.6" x2="210" y2="363.6" stroke="#8a97a8" stroke-width="2" marker-end="url(#ma-geral)"/>
+<rect x="60.0" y="365.6" width="300" height="60.4" rx="9" fill="#23775a"/>
+<text x="210.0" y="391.4" text-anchor="middle" fill="#fff" fill-opacity="1" font-size="15" font-weight="700">5. La espera y el vigía</text>
+<text x="210.0" y="410.6" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="13.5" font-weight="400">(revisa solo, de minutos a horas)</text>
+<line x1="210" y1="426.0" x2="210" y2="450.0" stroke="#8a97a8" stroke-width="2" marker-end="url(#ma-geral)"/>
+<rect x="60.0" y="452.0" width="300" height="60.4" rx="9" fill="#23775a"/>
+<text x="210.0" y="477.8" text-anchor="middle" fill="#fff" fill-opacity="1" font-size="15" font-weight="700">6. El montaje</text>
+<text x="210.0" y="497.0" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="13.5" font-weight="400">(imágenes, subtítulo, audio, render)</text>
+<line x1="210" y1="512.4" x2="210" y2="536.4" stroke="#8a97a8" stroke-width="2" marker-end="url(#ma-geral)"/>
+<polygon points="210,538.4 328.0,590.4 210,642.4 92.0,590.4" fill="#b8862b"/>
+<text x="210" y="586.4" text-anchor="middle" fill="#fff" font-size="14.5" font-weight="700">7. ¿Pasó la</text>
+<text x="210" y="604.4" text-anchor="middle" fill="#fff" font-size="14.5" font-weight="700">revisión final?</text>
+<polyline points="328.0,590.4 349.0,590.4 349.0,664.4" fill="none" stroke="#c96a55" stroke-width="2" marker-end="url(#mb-geral)"/>
+<text x="334.0" y="582.4" fill="#c96a55" font-size="14" font-weight="700">No</text>
+<rect x="216" y="666.4" width="190" height="73.8" rx="9" fill="#a6503f"/>
+<text x="311.0" y="690.8" text-anchor="middle" fill="#fff" fill-opacity="1" font-size="13.5" font-weight="700">No pasó</text>
+<text x="311.0" y="708.0" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="12.0" font-weight="400">anota el motivo,</text>
+<text x="311.0" y="725.3" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="12.0" font-weight="400">corrige y monta otra vez</text>
+<polyline points="406,703.3 415,703.3 415,482.2 363.0,482.2" fill="none" stroke="#c96a55" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#mb-geral)"/>
+<rect x="10" y="666.4" width="190" height="73.8" rx="9" fill="#a6503f"/>
+<text x="105.0" y="690.8" text-anchor="middle" fill="#fff" fill-opacity="1" font-size="13.5" font-weight="700">Límite alcanzado</text>
+<text x="105.0" y="708.0" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="12.0" font-weight="400">el video para y el aviso</text>
+<text x="105.0" y="725.3" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="12.0" font-weight="400">llega a Telegram</text>
+<polyline points="273.0,740.2 273.0,756.2 105.0,756.2 105.0,743.2" fill="none" stroke="#c96a55" stroke-width="2" marker-end="url(#mb-geral)"/>
+<line x1="210" y1="642.4" x2="210" y2="784.2" stroke="#23775a" stroke-width="2.5" marker-end="url(#mc-geral)"/>
+<text x="218" y="778.2" fill="#23775a" font-size="14" font-weight="700">Sí</text>
+<rect x="60.0" y="786.2" width="300" height="60.4" rx="9" fill="#23775a"/>
+<text x="210.0" y="812.1" text-anchor="middle" fill="#fff" fill-opacity="1" font-size="15" font-weight="700">8. La cola y las redes</text>
+<text x="210.0" y="831.3" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="13.5" font-weight="400">YouTube, Telegram, Instagram, TikTok</text>
+<line x1="210" y1="846.6" x2="210" y2="870.6" stroke="#8a97a8" stroke-width="2" marker-end="url(#ma-geral)"/>
+<rect x="60.0" y="872.6" width="300" height="60.4" rx="9" fill="#6b4fa0"/>
+<text x="210.0" y="898.5" text-anchor="middle" fill="#fff" fill-opacity="1" font-size="15" font-weight="700">Historial y notas</text>
+<text x="210.0" y="917.7" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="13.5" font-weight="400">(el fallo se vuelve regla)</text>
+<text x="14" y="957.0" fill="#4a5361" font-size="13">Cada nuevo intento tiene límite y guarda</text>
+<text x="14" y="974.0" fill="#4a5361" font-size="13">el historial de los anteriores.</text></svg>
+    <p class="fluxo-leg">El bucle punteado es el nuevo intento. Todo intento tiene límite; si lo pasa, el sistema se detiene y avisa en vez de insistir. Lo que falló queda registrado y se vuelve regla para el próximo video.</p>
+    </div>
 </div></section>
 
 <!-- ========== OS 8 SISTEMAS ========== -->
@@ -664,6 +755,7 @@
     </article>
   </div>
 
+  <p class="arraste">Desliza la tabla hacia el lado para ver todas las columnas.</p>
   <div class="tabela-wrap">
   <table class="tabela">
     <thead><tr><th></th><th>Entra</th><th>Sale</th><th>Avatar</th><th>Quién dispara</th></tr></thead>
@@ -710,6 +802,7 @@
     </article>
   </div>
 
+  <p class="arraste">Desliza la tabla hacia el lado para ver todas las columnas.</p>
   <div class="tabela-wrap">
   <table class="tabela">
     <thead><tr><th></th><th>Validador</th><th>Crítico</th><th>Tú apruebas</th><th>QA técnico</th><th>Revisor</th></tr></thead>
@@ -718,7 +811,7 @@
       <tr><th>r7ex</th><td>✓ 7 partes, extensión, gancho</td><td>✓ gancho 8, promedio 7,5</td><td>avatar</td><td>✓ hoja de cuadros</td><td>✓ aprueba, sugiere o detiene</td></tr>
       <tr><th>rtex</th><td>✓ gancho, prueba, un tema</td><td>✓ tesis 8, promedio 7,2</td><td>avatar</td><td>✓ 16 cuadros</td><td>✓ hoja + mediciones</td></tr>
       <tr><th>rtexjp</th><td>✓ reglas del molde</td><td>—</td><td>guion</td><td>✓ + filtro de belleza</td><td>✓ nota de 0 a 10</td></tr>
-      <tr><th>refazvideo</th><td>✓ render estricto</td><td>—</td><td>storyboard</td><td>✓ 11 cuadros</td><td>—</td></tr>
+      <tr><th>refazvideo</th><td>✓ render estricto</td><td>—</td><td>storyboard</td><td>✓ 11 cuadros</td><td>✓</td></tr>
       <tr><th>explicavideos</th><td>✓ plan, gancho, visual</td><td>✓ crítico del mensaje inicial; el del gancho aún en prueba</td><td>avatar</td><td>✓ pantalla vacía, temblor</td><td>✓ QA viral de los primeros 3 segundos</td></tr>
       <tr><th>radar-viral</th><td>✓ la cita existe, números, aviso</td><td>—</td><td>— automático</td><td>—</td><td>—</td></tr>
       <tr><th>eventosextremos</th><td>✓ tono, duración</td><td>—</td><td>— automático</td><td>—</td><td>—</td></tr>
@@ -726,6 +819,127 @@
   </table>
   </div>
   <p class="sub">Lo que muestra la tabla: los sistemas que nacen de un pedido tuyo tienen más capas. Los automáticos se apoyan en el validador y en la fuente mostrada en pantalla.</p>
+</div></section>
+
+<!-- ========== OS DOIS BOTS ========== -->
+<section id="bots"><div class="wrap">
+  <hr class="risco">
+  <p class="kicker">Los dos bots</p>
+  <h2>Quién recibe el pedido y quién da el aviso</h2>
+  <p class="sub">En INEMA, un pedido de video puede nacer en una conversación en Telegram. Dos bots cumplen ese papel: el inemaccbot recibe el pedido y ejecuta las fases; al v3 llegan los videos listos y los avisos. No necesitas ninguno de los dos para usar el mapa: muestran cómo la producción avanza sola.</p>
+  <div class="fdiags">
+    <div class="fdiag">
+      <h3 class="fluxo-t">inemaccbot: el pedido se vuelve video</h3>
+<svg xmlns="http://www.w3.org/2000/svg" class="fluxo-svg" viewBox="0 0 420 1012" role="img" aria-labelledby="t-cc" font-family="Inter,system-ui,sans-serif"><title id="t-cc">Flujo de inemaccbot, el bot que recibe los pedidos de video</title><defs><marker id="ma-cc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a97a8"/></marker><marker id="mb-cc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c96a55"/></marker><marker id="mc-cc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#23775a"/></marker></defs>
+<rect x="1" y="1" width="418" height="1010" rx="14" fill="#ffffff" stroke="#dfe3ea"/>
+<rect x="60.0" y="20.0" width="300" height="60.4" rx="9" fill="#24578f"/>
+<text x="210.0" y="45.9" text-anchor="middle" fill="#fff" fill-opacity="1" font-size="15" font-weight="700">Pedido en Telegram</text>
+<text x="210.0" y="65.0" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="13.5" font-weight="400">/r7ex, /rtex, /rtexjp, /explicavideo</text>
+<line x1="210" y1="80.4" x2="210" y2="104.4" stroke="#8a97a8" stroke-width="2" marker-end="url(#ma-cc)"/>
+<rect x="60.0" y="106.4" width="300" height="60.4" rx="9" fill="#24578f"/>
+<text x="210.0" y="132.2" text-anchor="middle" fill="#fff" fill-opacity="1" font-size="15" font-weight="700">Solo chat autorizado</text>
+<text x="210.0" y="151.4" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="13.5" font-weight="400">(los demás quedan solo en el registro)</text>
+<line x1="210" y1="166.8" x2="210" y2="190.8" stroke="#8a97a8" stroke-width="2" marker-end="url(#ma-cc)"/>
+<rect x="60.0" y="192.8" width="300" height="60.4" rx="9" fill="#24578f"/>
+<text x="210.0" y="218.7" text-anchor="middle" fill="#fff" fill-opacity="1" font-size="15" font-weight="700">El pedido se vuelve un flujo</text>
+<text x="210.0" y="237.8" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="13.5" font-weight="400">(fases del sistema, estado guardado)</text>
+<line x1="210" y1="253.2" x2="210" y2="277.2" stroke="#8a97a8" stroke-width="2" marker-end="url(#ma-cc)"/>
+<path d="M60.0,323.9 h-22 v-29.0 h19" fill="none" stroke="#c96a55" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#mb-cc)"/>
+<text x="60.0" y="273.2" fill="#c96a55" font-size="12.5" font-weight="700">crítico: 3 a 5 rondas</text>
+<rect x="60.0" y="279.2" width="300" height="60.4" rx="9" fill="#23775a"/>
+<text x="210.0" y="305.1" text-anchor="middle" fill="#fff" fill-opacity="1" font-size="15" font-weight="700">Fase de la ficha: la IA escribe</text>
+<text x="210.0" y="324.2" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="13.5" font-weight="400">guion, validador y crítico</text>
+<line x1="210" y1="339.6" x2="210" y2="363.6" stroke="#8a97a8" stroke-width="2" marker-end="url(#ma-cc)"/>
+<rect x="60.0" y="365.6" width="300" height="60.4" rx="9" fill="#23775a"/>
+<text x="210.0" y="391.4" text-anchor="middle" fill="#fff" fill-opacity="1" font-size="15" font-weight="700">Fase de producción: el reloj</text>
+<text x="210.0" y="410.6" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="13.5" font-weight="400">avatar, espera, montaje, revisor</text>
+<line x1="210" y1="426.0" x2="210" y2="450.0" stroke="#8a97a8" stroke-width="2" marker-end="url(#ma-cc)"/>
+<polygon points="210,452.0 328.0,504.0 210,556.0 92.0,504.0" fill="#b8862b"/>
+<text x="210" y="500.0" text-anchor="middle" fill="#fff" font-size="14.5" font-weight="700">¿Pasó las</text>
+<text x="210" y="518.0" text-anchor="middle" fill="#fff" font-size="14.5" font-weight="700">revisiones?</text>
+<polyline points="328.0,504.0 349.0,504.0 349.0,578.0" fill="none" stroke="#c96a55" stroke-width="2" marker-end="url(#mb-cc)"/>
+<text x="334.0" y="496.0" fill="#c96a55" font-size="14" font-weight="700">No</text>
+<rect x="216" y="580.0" width="190" height="73.8" rx="9" fill="#a6503f"/>
+<text x="311.0" y="604.4" text-anchor="middle" fill="#fff" fill-opacity="1" font-size="13.5" font-weight="700">Corrige y intenta</text>
+<text x="311.0" y="621.6" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="12.0" font-weight="400">otra vez dentro</text>
+<text x="311.0" y="638.9" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="12.0" font-weight="400">de la misma etapa</text>
+<polyline points="406,616.9 415,616.9 415,309.4 363.0,309.4" fill="none" stroke="#c96a55" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#mb-cc)"/>
+<rect x="10" y="580.0" width="190" height="73.8" rx="9" fill="#a6503f"/>
+<text x="105.0" y="604.4" text-anchor="middle" fill="#fff" fill-opacity="1" font-size="13.5" font-weight="700">Límite alcanzado</text>
+<text x="105.0" y="621.6" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="12.0" font-weight="400">“Falló” en el bot</text>
+<text x="105.0" y="638.9" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="12.0" font-weight="400">y el flujo para</text>
+<polyline points="273.0,653.8 273.0,669.8 105.0,669.8 105.0,656.8" fill="none" stroke="#c96a55" stroke-width="2" marker-end="url(#mb-cc)"/>
+<line x1="210" y1="556.0" x2="210" y2="697.8" stroke="#23775a" stroke-width="2.5" marker-end="url(#mc-cc)"/>
+<text x="218" y="691.8" fill="#23775a" font-size="14" font-weight="700">Sí</text>
+<rect x="60.0" y="699.8" width="300" height="60.4" rx="9" fill="#23775a"/>
+<text x="210.0" y="725.7" text-anchor="middle" fill="#fff" fill-opacity="1" font-size="15" font-weight="700">Entrega: video en v3</text>
+<text x="210.0" y="744.9" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="13.5" font-weight="400">y en la cola del canal</text>
+<line x1="210" y1="760.2" x2="210" y2="784.2" stroke="#8a97a8" stroke-width="2" marker-end="url(#ma-cc)"/>
+<rect x="60.0" y="786.2" width="300" height="60.4" rx="9" fill="#23775a"/>
+<text x="210.0" y="812.1" text-anchor="middle" fill="#fff" fill-opacity="1" font-size="15" font-weight="700">Aviso “Terminé”</text>
+<text x="210.0" y="831.3" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="13.5" font-weight="400">en el chat del pedido</text>
+<line x1="210" y1="846.6" x2="210" y2="870.6" stroke="#8a97a8" stroke-width="2" marker-end="url(#ma-cc)"/>
+<rect x="60.0" y="872.6" width="300" height="60.4" rx="9" fill="#6b4fa0"/>
+<text x="210.0" y="898.5" text-anchor="middle" fill="#fff" fill-opacity="1" font-size="15" font-weight="700">Historial</text>
+<text x="210.0" y="917.7" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="13.5" font-weight="400">(nota del revisor, registro, base)</text>
+<text x="14" y="957.0" fill="#4a5361" font-size="13">En los pedidos de video, el bot corre cada fase una vez:</text>
+<text x="14" y="974.0" fill="#4a5361" font-size="13">los intentos van dentro de las etapas (validador 3,</text>
+<text x="14" y="991.0" fill="#4a5361" font-size="13">crítico 3 a 5, montaje 2, revisor 3, descarga 4).</text></svg>
+      <p class="fluxo-leg">Un comando como /r7ex &lt;tema&gt; ya vale como el OK del avatar. Las fases son las del sistema pedido; si una etapa pasa el límite, el bot dice en qué fase falló y para.</p>
+    </div>
+    <div class="fdiag">
+      <h3 class="fluxo-t">openpcbotv3: conversación y avisos</h3>
+<svg xmlns="http://www.w3.org/2000/svg" class="fluxo-svg" viewBox="0 0 420 908" role="img" aria-labelledby="t-v3" font-family="Inter,system-ui,sans-serif"><title id="t-v3">Flujo de openpcbotv3, el bot de conversación y de avisos</title><defs><marker id="ma-v3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a97a8"/></marker><marker id="mb-v3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c96a55"/></marker><marker id="mc-v3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#23775a"/></marker></defs>
+<rect x="1" y="1" width="418" height="906" rx="14" fill="#ffffff" stroke="#dfe3ea"/>
+<rect x="60.0" y="20.0" width="300" height="60.4" rx="9" fill="#24578f"/>
+<text x="210.0" y="45.9" text-anchor="middle" fill="#fff" fill-opacity="1" font-size="15" font-weight="700">Mensaje en Telegram</text>
+<text x="210.0" y="65.0" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="13.5" font-weight="400">(o panel, o reloj)</text>
+<line x1="210" y1="80.4" x2="210" y2="104.4" stroke="#8a97a8" stroke-width="2" marker-end="url(#ma-v3)"/>
+<rect x="60.0" y="106.4" width="300" height="60.4" rx="9" fill="#24578f"/>
+<text x="210.0" y="132.2" text-anchor="middle" fill="#fff" fill-opacity="1" font-size="15" font-weight="700">Fila de la charla</text>
+<text x="210.0" y="151.4" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="13.5" font-weight="400">(si ya hay trabajo: cancela o une)</text>
+<line x1="210" y1="166.8" x2="210" y2="190.8" stroke="#8a97a8" stroke-width="2" marker-end="url(#ma-v3)"/>
+<rect x="60.0" y="192.8" width="300" height="60.4" rx="9" fill="#24578f"/>
+<text x="210.0" y="218.7" text-anchor="middle" fill="#fff" fill-opacity="1" font-size="15" font-weight="700">Un modelo pequeño decide</text>
+<text x="210.0" y="237.8" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="13.5" font-weight="400">responde directo o llama un agente</text>
+<line x1="210" y1="253.2" x2="210" y2="277.2" stroke="#8a97a8" stroke-width="2" marker-end="url(#ma-v3)"/>
+<rect x="60.0" y="279.2" width="300" height="60.4" rx="9" fill="#24578f"/>
+<text x="210.0" y="305.1" text-anchor="middle" fill="#fff" fill-opacity="1" font-size="15" font-weight="700">Elige la IA y el esfuerzo</text>
+<text x="210.0" y="324.2" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="13.5" font-weight="400">(Codex o Claude)</text>
+<line x1="210" y1="339.6" x2="210" y2="363.6" stroke="#8a97a8" stroke-width="2" marker-end="url(#ma-v3)"/>
+<rect x="60.0" y="365.6" width="300" height="60.4" rx="9" fill="#23775a"/>
+<text x="210.0" y="391.4" text-anchor="middle" fill="#fff" fill-opacity="1" font-size="15" font-weight="700">El agente trabaja</text>
+<text x="210.0" y="410.6" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="13.5" font-weight="400">(una IA con herramientas y recetas)</text>
+<line x1="210" y1="426.0" x2="210" y2="450.0" stroke="#8a97a8" stroke-width="2" marker-end="url(#ma-v3)"/>
+<polygon points="210,452.0 328.0,504.0 210,556.0 92.0,504.0" fill="#b8862b"/>
+<text x="210" y="500.0" text-anchor="middle" fill="#fff" font-size="14.5" font-weight="700">¿Terminó con</text>
+<text x="210" y="518.0" text-anchor="middle" fill="#fff" font-size="14.5" font-weight="700">resultado?</text>
+<polyline points="328.0,504.0 349.0,504.0 349.0,578.0" fill="none" stroke="#c96a55" stroke-width="2" marker-end="url(#mb-v3)"/>
+<text x="334.0" y="496.0" fill="#c96a55" font-size="14" font-weight="700">No</text>
+<rect x="216" y="580.0" width="190" height="73.8" rx="9" fill="#a6503f"/>
+<text x="311.0" y="604.4" text-anchor="middle" fill="#fff" fill-opacity="1" font-size="13.5" font-weight="700">Repite 1 vez</text>
+<text x="311.0" y="621.6" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="12.0" font-weight="400">solo si un bloqueo</text>
+<text x="311.0" y="638.9" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="12.0" font-weight="400">frenó el pedido</text>
+<polyline points="406,616.9 415,616.9 415,395.8 363.0,395.8" fill="none" stroke="#c96a55" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#mb-v3)"/>
+<rect x="10" y="580.0" width="190" height="73.8" rx="9" fill="#a6503f"/>
+<text x="105.0" y="604.4" text-anchor="middle" fill="#fff" fill-opacity="1" font-size="13.5" font-weight="700">No terminó</text>
+<text x="105.0" y="621.6" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="12.0" font-weight="400">“❌ falló”</text>
+<text x="105.0" y="638.9" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="12.0" font-weight="400">en el chat</text>
+<polyline points="273.0,653.8 273.0,669.8 105.0,669.8 105.0,656.8" fill="none" stroke="#c96a55" stroke-width="2" marker-end="url(#mb-v3)"/>
+<line x1="210" y1="556.0" x2="210" y2="697.8" stroke="#23775a" stroke-width="2.5" marker-end="url(#mc-v3)"/>
+<text x="218" y="691.8" fill="#23775a" font-size="14" font-weight="700">Sí</text>
+<rect x="60.0" y="699.8" width="300" height="60.4" rx="9" fill="#23775a"/>
+<text x="210.0" y="725.7" text-anchor="middle" fill="#fff" fill-opacity="1" font-size="15" font-weight="700">Respuesta en el chat</text>
+<text x="210.0" y="744.9" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="13.5" font-weight="400">de donde vino el pedido</text>
+<line x1="210" y1="760.2" x2="210" y2="784.2" stroke="#8a97a8" stroke-width="2" marker-end="url(#ma-v3)"/>
+<rect x="60.0" y="786.2" width="300" height="60.4" rx="9" fill="#6b4fa0"/>
+<text x="210.0" y="812.1" text-anchor="middle" fill="#fff" fill-opacity="1" font-size="15" font-weight="700">Historial y aprendizaje</text>
+<text x="210.0" y="831.3" text-anchor="middle" fill="#fff" fill-opacity="0.93" font-size="13.5" font-weight="400">(memoria y cuaderno de notas)</text>
+<text x="14" y="870.6" fill="#4a5361" font-size="13">El v3 no tiene crítico ni revisor propio: las</text>
+<text x="14" y="887.6" fill="#4a5361" font-size="13">revisiones quedan en los sistemas de video.</text></svg>
+      <p class="fluxo-leg">El v3 conversa, elige si responde directo o llama a un agente, y entrega en el mismo chat. Él muestra el "Terminé" y el "Falló" de todos los sistemas.</p>
+    </div>
+  </div>
 </div></section>
 
 <!-- ========== QUESTÕES IMPORTANTES ========== -->

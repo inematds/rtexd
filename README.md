@@ -78,37 +78,79 @@ Onde baixar: não há instalador. O repositório é https://github.com/inematds/
 
 Repositórios: [r7ex](https://github.com/inematds/r7ex) · [rtex](https://github.com/inematds/rtex) · [rtexjp](https://github.com/inematds/rtexjp) · [refazvideo](https://github.com/inematds/refazvideo) · [explicavideos](https://github.com/inematds/explicavideos) · radar-viral = [finviral](https://github.com/inematds/finviral), [saudeviral](https://github.com/inematds/saudeviral), [advviral](https://github.com/inematds/advviral), [contaviral](https://github.com/inematds/contaviral), [futviral](https://github.com/inematds/futviral) (o orquestrador `radar-viral` é local) · [eventosextremospub](https://github.com/inematds/eventosextremospub).
 
-## O fluxo comum
+## O fluxo comum: 8 fases
 
-Todos seguem a mesma linha. O que muda é a entrada, o formato e quais portões cada um tem.
+Todos seguem as mesmas 8 fases. O que muda é a entrada, o formato e quais conferências cada um tem. O laço tracejado é a nova tentativa; toda tentativa tem limite.
 
 ```mermaid
-flowchart LR
-  subgraph E[Entrada]
-    T[Tema ou tese do Nei]
-    R[Vídeo de referência]
-    P[Projeto, link ou notícia]
-    N[Canais do nicho no YouTube]
-    C[Dados do clima]
-  end
-  T --> RD[rtexd: só a fala]
-  T --> RO
-  R --> RO
-  P --> RO
-  N --> RO
-  C --> RO
-  RD -. fala pronta .-> RO
-  RO[1. Pesquisa e roteiro] --> V[2. Validador automático]
-  V --> CR[3. Crítico com nota]
-  CR --> OK[4. OK do Nei]
-  OK --> AV[5. Avatar ou voz]
-  AV --> MT[6. Montagem e render]
-  MT --> QA[7. QA técnico]
-  QA --> RV[8. Revisor independente]
-  RV --> EN[9. Entrega: v3, fila do canal, redes]
+flowchart TD
+  E["1. A entrada<br/>tema, link, vídeo ou o relógio"] --> F["2. A fala<br/>pesquisa e roteiro"]
+  F --> C["3. Conferências antes do gasto<br/>validador e crítico"]
+  C -- "reprovou: corrige (até 3)" --> F
+  C --> A["4. O avatar<br/>estúdio HeyGen ou voz local"]
+  A --> V["5. A espera e o vigia<br/>timer a cada 5 min; continua"]
+  V --> M["6. A montagem<br/>imagens, legenda, som, render"]
+  M --> Q{"7. Passou na<br/>conferência final?"}
+  Q -- "Não" --> R["Registra a falha<br/>corrige e monta de novo"]
+  R -.-> M
+  R -- "passou do limite" --> L["Para e avisa no Telegram (v3)<br/>(--retomar)"]
+  Q -- "Sim" --> P["8. Fila do canal e redes<br/>YouTube, INEMA.FREE, Instagram/TikTok"]
+  P --> H["Histórico e notas<br/>revisor-nota, FALHAS, lições"]
 ```
 
-Etapas 2, 3, 7 e 8 são as **revisões** (seção própria abaixo). Nem todo sistema tem todas.
+### Onde ficam as tentativas
+
+| Fase | Quem tenta de novo | Quantas vezes | Passou do limite |
+|---|---|---|---|
+| 3 | Validador da ficha (`checar`) | até 3 correções | o pedido para no bot |
+| 3 | Crítico (`producao/rodadas_critico.py`, `TETO_RODADAS = 3`) | até 3 rodadas | segue a melhor versão sem bloqueio (`saida: sugestao`) ou para |
+| 5 | Download do avatar (explicavideos, `bot/avatar.sh`) | 4, com 5 min entre elas | falha da fase `avatar` |
+| 5 | Espera do avatar (r7ex, `TETO_AVATAR_H = 6`) | confere a cada 5 min | 6 h → `parado` + aviso no v3 |
+| 5 | Vigia `continua` (`~/projetos/wifi/continua`) | 2 por passo; espera até 8 h | 🟥 FALHOU no v3 |
+| 6 | Montagem (r7ex `producao.py`, `TENTATIVAS, ESPERA_S = 2, 600`) | 2, com 10 e 20 min | `parado` + aviso |
+| 6 | Build estrito (explicavideos) | até 5 | falha da fase `visual` |
+| 7 | Revisor que deu erro (r7ex) | até 3 | `parado`; reprovação para na hora |
+| 7 | QA viral (explicavideos, `bot/entrega.sh`) | da 3ª em diante, nota ≥ 6 publica | publica e manda 🔵 ao v3 |
+| 8 | Fila do canal (`fila/fila.py`, `MAX_TENTATIVAS = 2`) | 2 | item em `erro` |
+
+No inemaccbot cada fase tem `max_tentativas: 1`: o bot não repete fases inteiras, as tentativas ficam dentro das etapas acima. `parado` só sai com `producao.py --retomar <pasta>`.
+
+## Os dois bots
+
+**inemaccbot** (`~/projetos/inemaccbot`): recebe `/r7ex`, `/rtex`, `/rtexjp`, `/explicavideo` e toca as fases do `flow.json` de cada repo.
+
+```mermaid
+flowchart TD
+  T["Pedido no Telegram<br/>/r7ex, /rtex, /rtexjp, /explicavideo"] --> AU["Só chat autorizado<br/>(ALLOWED_CHAT_IDS)"]
+  AU --> FL["Vira fluxo<br/>fases do flow.json, estado no SQLite"]
+  FL --> FI["Fase ficha: claude -p<br/>roteiro, validador, crítico"]
+  FI --> PR["Fase produção: timer<br/>avatar, espera, montagem, revisor"]
+  PR --> Q{"Passou nas<br/>conferências?"}
+  Q -- "Não" --> R["Tenta de novo<br/>dentro da etapa"]
+  R -.-> FI
+  R -- "limite" --> L["❌ falhou na fase X<br/>o fluxo para"]
+  Q -- "Sim" --> EN["Vídeo no v3<br/>e fila do canal"]
+  EN --> TE["Terminei no chat"]
+  TE --> H["Histórico: revisor-nota,<br/>producao.log, banco"]
+```
+
+**openpcbotv3** (`~/projetos/openpcbotv3`, 3.44.25): conversa, recebe os vídeos prontos e os avisos de todos os sistemas.
+
+```mermaid
+flowchart TD
+  M["Mensagem no Telegram<br/>(painel, HTTP ou cron)"] --> FQ["Fila da conversa<br/>cancela, junta ou separa"]
+  FQ --> RO["Roteador (modelo local)<br/>direto ou agente"]
+  RO --> MO["Motor e esforço<br/>config/agentes-ia.yaml"]
+  MO --> AG["Agente: claude -p ou codex<br/>com skills"]
+  AG --> Q{"Declarou<br/>RESULT?"}
+  Q -- "Não" --> R["Repete 1 vez<br/>só se um hook barrou"]
+  R -.-> AG
+  R -- "limite" --> L["❌ Job falhou<br/>no chat"]
+  Q -- "Sim" --> EN["Resposta no chat<br/>de origem"]
+  EN --> H["Histórico e aprendizado<br/>memória e vault"]
+```
+
+O v3 não tem crítico nem revisor próprio: as conferências ficam nos sistemas de vídeo.
 
 ## As etapas de cada um
 
