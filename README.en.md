@@ -30,6 +30,29 @@ Open Claude Code or Codex in a folder of yours and paste:
 
 Where to download: there is no installer. The repository is https://github.com/inematds/rtexd.
 
+## How much it costs
+
+The guide, the map and rtexd are free. To write the script, you need a Claude or ChatGPT subscription, and usage counts against your plan's limit. Video is optional: six of the eight systems use HeyGen, paid separately. Check the prices on the official websites.
+
+- **🧠 AI:** Reads the map, recommends the system, writes the script, checks the facts and reviews the clarity. All of this counts against your plan's limit.
+- **⚙️ Software, no AI:** rtexd doesn't come with a program: it's just text files with rules. Downloading the folder and reading the guide doesn't use any AI.
+- **🔌 External service:** rtexd doesn't call any. If you want video with an avatar, HeyGen is an external service and uses credits.
+
+## What’s in the kit
+
+This kit helps you choose which of the eight video systems of INEMA fits your idea and write the speech for a short video that a layperson gets the first time. Here’s what you get:
+
+**What your AI uses to recommend the system and write**
+
+- **[Map of the eight video systems](README.en.md)**: shows what goes into and comes out of each system, the stages and the checks; your AI reads it and tells you which one fits your video.
+- **[Speech recipe (in Portuguese)](SKILL.md)**: guides the AI to tell what's new, what the problem is in the person's life and the practical way out, in a conversational tone.
+- **[Check rules (in Portuguese)](SKILL.md)**: tells the AI to keep opinion apart from fact, look for an official source and review clarity; whatever still needs confirming becomes a pending item.
+
+**What comes with it**
+
+- **[Real style example (in Portuguese)](references/estilo-nei.md)**: shows a criticized text, the original speech and the accepted version, with a note on what to fix before publishing.
+- **[Guidance for turning it into video (in Portuguese)](SKILL.md)**: explains how to take the speech to another video system, without forcing changes to the text; the kit doesn't make the video.
+
 ---
 
 ## Technical installation

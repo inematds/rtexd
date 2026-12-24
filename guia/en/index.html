@@ -409,7 +409,7 @@
 
 <!-- ========== EM UMA FRASE ========== -->
 <section id="resumo"><div class="wrap"><div class="col">
-  <p class="kicker">In one sentence</p>
+  <p class="kicker">What this kit is for</p>
   <p class="frase"><strong>You want to turn an idea into a video without getting the format wrong or publishing something nobody checked.</strong> This map shows the eight video systems of INEMA, what goes into and comes out of each one, and the checks every video goes through:</p>
   <ul class="tres-j">
     <li><b>rtexd</b>: writes only the script, the way Nei explains things (what's new, what's the problem, what to do);</li>
@@ -988,6 +988,26 @@
 </div></section>
 
 <!-- ========== ANTES DE INSTALAR ========== -->
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<p class="kicker">How much it costs</p>
+<h2>What’s free and what uses AI</h2>
+<p class="sub">The guide, the map and rtexd are free. To write the script, you need a Claude or ChatGPT subscription, and usage counts against your plan's limit. Video is optional: six of the eight systems use HeyGen, paid separately. Check the prices on the official websites.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 AI</h3><p>Reads the map, recommends the system, writes the script, checks the facts and reviews the clarity. All of this counts against your plan's limit.</p></div>
+<div class="cu-c"><h3>⚙️ Software, no AI</h3><p>rtexd doesn't come with a program: it's just text files with rules. Downloading the folder and reading the guide doesn't use any AI.</p></div>
+<div class="cu-c"><h3>🔌 External service</h3><p>rtexd doesn't call any. If you want video with an avatar, HeyGen is an external service and uses credits.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Step</th><th>Who does it</th><th>What it uses</th><th>Where to change the model</th></tr>
+<tr><td data-l="Step">Paste the prompt and choose the video system</td><td data-l="Who does it">🧠 Claude Code or Codex</td><td data-l="What it uses">your plan's limit</td><td data-l="Where to change the model">the model of the open session</td></tr>
+<tr><td data-l="Step">Install rtexd as a skill (optional)</td><td data-l="Who does it">🙋 you</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">doesn't use a model</td></tr>
+<tr><td data-l="Step">Write the script: what's new, what's the problem and what to do</td><td data-l="Who does it">🧠 Claude Code or Codex</td><td data-l="What it uses">your plan's limit</td><td data-l="Where to change the model">the model of the open session</td></tr>
+<tr><td data-l="Step">Check the facts and review the clarity</td><td data-l="Who does it">🧠 Claude Code or Codex</td><td data-l="What it uses">your plan's limit</td><td data-l="Where to change the model">the model of the open session</td></tr>
+<tr><td data-l="Step">Generate the avatar in HeyGen, if you want video with a face (optional)</td><td data-l="Who does it">🔌 HeyGen</td><td data-l="What it uses">HeyGen credits</td><td data-l="Where to change the model">doesn't use a model</td></tr>
+</table></div>
+<p class="cu-n">This repository has no code that calls AI; each video system has its own repository, and that's where you check its cost.</p>
+</div></section>
+
 <section id="precisa"><div class="wrap">
   <p class="kicker">Before installing</p>
   <h2>What you need, and what the map doesn't promise</h2>
@@ -1013,6 +1033,29 @@
 </div></section>
 
 <!-- ========== NA PRÁTICA ========== -->
+<section id="kit"><div class="wrap">
+<p class="kicker">What’s in the kit</p>
+<h2>Everything you get, in one list</h2>
+<p class="sub">This kit helps you choose which of the eight video systems of INEMA fits your idea and write the speech for a short video that a layperson gets the first time. You get everything in the list below. It's free and open, just text in a folder; your AI (Claude Code or Codex, through your subscription) is what uses it, when you ask.</p>
+<div class="duas">
+<div class="bloco">
+<h3>What your AI uses to recommend the system and write</h3>
+<ul class="lista sim">
+<li><div><strong>Map of the eight video systems</strong><span>shows what goes into and comes out of each system, the stages and the checks; your AI reads it and tells you which one fits your video.</span></div></li>
+<li><div><strong>Speech recipe (in Portuguese)</strong><span>guides the AI to tell what's new, what the problem is in the person's life and the practical way out, in a conversational tone.</span></div></li>
+<li><div><strong>Check rules (in Portuguese)</strong><span>tells the AI to keep opinion apart from fact, look for an official source and review clarity; whatever still needs confirming becomes a pending item.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>What comes with it</h3>
+<ul class="lista sim">
+<li><div><strong>Real style example (in Portuguese)</strong><span>shows a criticized text, the original speech and the accepted version, with a note on what to fix before publishing.</span></div></li>
+<li><div><strong>Guidance for turning it into video (in Portuguese)</strong><span>explains how to take the speech to another video system, without forcing changes to the text; the kit doesn't make the video.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
 <section id="comecar"><div class="wrap"><div class="col">
   <p class="kicker">Hands-on</p>
   <h2>To start, paste this request into your AI</h2>

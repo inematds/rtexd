@@ -411,7 +411,7 @@
 
 <!-- ========== EM UMA FRASE ========== -->
 <section id="resumo"><div class="wrap"><div class="col">
-  <p class="kicker">Em uma frase</p>
+  <p class="kicker">Para que serve este kit</p>
   <p class="frase"><strong>Você quer transformar uma ideia em vídeo sem errar o formato nem publicar algo que ninguém conferiu.</strong> Este mapa mostra os oito sistemas de vídeo do INEMA, o que entra e o que sai de cada um, e as conferências que cada vídeo atravessa:</p>
   <ul class="tres-j">
     <li><b>o rtexd</b>: escreve só a fala, do jeito que o Nei explica (o que é novo, qual é o problema, o que fazer);</li>
@@ -990,6 +990,26 @@
 </div></section>
 
 <!-- ========== ANTES DE INSTALAR ========== -->
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<p class="kicker">Quanto custa</p>
+<h2>O que é grátis e o que gasta IA</h2>
+<p class="sub">O guia, o mapa e o rtexd são gratuitos. Para escrever a fala, você precisa da assinatura do Claude ou do ChatGPT, e o uso gasta o limite do plano. Vídeo é opcional: seis dos oito sistemas usam o HeyGen, pago à parte. Confira os preços nos sites oficiais.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 IA</h3><p>Lê o mapa, indica o sistema, escreve a fala, confere os fatos e revisa a clareza. Tudo isso gasta o limite do seu plano.</p></div>
+<div class="cu-c"><h3>⚙️ Programa, sem IA</h3><p>O rtexd não traz programa: são só textos com regras. Baixar a pasta e ler o guia não gasta IA.</p></div>
+<div class="cu-c"><h3>🔌 Serviço externo</h3><p>O rtexd não chama nenhuma. Se você quiser vídeo com avatar, o HeyGen é um serviço externo e gasta crédito.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Etapa</th><th>Quem faz</th><th>O que gasta</th><th>Onde se troca o modelo</th></tr>
+<tr><td data-l="Etapa">Colar o pedido e escolher o sistema de vídeo</td><td data-l="Quem faz">🧠 Claude Code ou Codex</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo">o modelo da sessão aberta</td></tr>
+<tr><td data-l="Etapa">Instalar o rtexd como skill (opcional)</td><td data-l="Quem faz">🙋 você</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Escrever a fala: novidade, problema e saída</td><td data-l="Quem faz">🧠 Claude Code ou Codex</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo">o modelo da sessão aberta</td></tr>
+<tr><td data-l="Etapa">Conferir os fatos e revisar a clareza</td><td data-l="Quem faz">🧠 Claude Code ou Codex</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo">o modelo da sessão aberta</td></tr>
+<tr><td data-l="Etapa">Gerar o avatar no HeyGen, se quiser vídeo com rosto (opcional)</td><td data-l="Quem faz">🔌 HeyGen</td><td data-l="O que gasta">crédito do HeyGen</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+</table></div>
+<p class="cu-n">Este repositório não tem código que chama IA; cada sistema de vídeo tem o seu próprio repositório, e é lá que se confere o custo dele.</p>
+</div></section>
+
 <section id="precisa"><div class="wrap">
   <p class="kicker">Antes de instalar</p>
   <h2>O que você precisa ter, e o que o mapa não promete</h2>
@@ -1015,6 +1035,29 @@
 </div></section>
 
 <!-- ========== NA PRÁTICA ========== -->
+<section id="kit"><div class="wrap">
+<p class="kicker">O que vem no kit</p>
+<h2>Tudo o que você recebe, em uma lista</h2>
+<p class="sub">Este kit serve para escolher qual dos oito sistemas de vídeo do INEMA combina com a sua ideia e escrever a fala de um vídeo curto que um leigo entende de primeira. Para isso, você recebe tudo o que está na lista abaixo. É grátis e aberto, só texto numa pasta; quem usa é a sua IA (Claude Code ou Codex, pela sua assinatura), quando você pede.</p>
+<div class="duas">
+<div class="bloco">
+<h3>O que a sua IA usa para indicar o sistema e escrever</h3>
+<ul class="lista sim">
+<li><div><strong>Mapa dos oito sistemas de vídeo</strong><span>mostra o que entra e o que sai de cada sistema, as etapas e as conferências; a sua IA lê e indica qual serve ao seu vídeo.</span></div></li>
+<li><div><strong>Receita da fala</strong><span>orienta a IA a contar a novidade, o problema na vida da pessoa e a saída prática, em tom de conversa.</span></div></li>
+<li><div><strong>Regras de conferência</strong><span>manda separar opinião de fato, buscar fonte oficial e revisar a clareza; o que falta confirmar vira pendência.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O que vem junto</h3>
+<ul class="lista sim">
+<li><div><strong>Exemplo real de estilo</strong><span>mostra um texto criticado, a fala original e a versão aceita, com aviso do que corrigir antes de publicar.</span></div></li>
+<li><div><strong>Orientação para virar vídeo</strong><span>explica como levar a fala a outro sistema de vídeo, sem mudar o texto à força; o kit não monta o vídeo.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
 <section id="comecar"><div class="wrap"><div class="col">
   <p class="kicker">Na prática</p>
   <h2>Para começar, cole este pedido na sua IA</h2>

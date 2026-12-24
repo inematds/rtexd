@@ -30,6 +30,29 @@ Abre Claude Code o Codex en una carpeta tuya y pega:
 
 Dónde descargar: no hay instalador. El repositorio es https://github.com/inematds/rtexd.
 
+## Cuánto cuesta
+
+La guía, el mapa y rtexd son gratuitos. Para escribir el guion hablado, necesitas la suscripción de Claude o de ChatGPT, y el uso gasta el límite del plan. El video es opcional: seis de los ocho sistemas usan HeyGen, que se paga aparte. Revisa los precios en los sitios oficiales.
+
+- **🧠 IA:** Lee el mapa, indica el sistema, escribe el guion hablado, verifica los hechos y revisa la claridad. Todo eso gasta el límite de tu plan.
+- **⚙️ Programa, sin IA:** rtexd no trae programa: son solo textos con reglas. Descargar la carpeta y leer la guía no gasta IA.
+- **🔌 Servicio externo:** rtexd no llama a ninguna. Si quieres video con avatar, HeyGen es un servicio externo y gasta crédito.
+
+## Qué incluye el kit
+
+Este kit te ayuda a elegir cuál de los ocho sistemas de video de INEMA va con tu idea y a escribir el guion hablado de un video corto que cualquier persona entiende a la primera. Para eso, recibes lo siguiente:
+
+**Lo que tu IA usa para indicar el sistema y escribir**
+
+- **[Mapa de los ocho sistemas de video](README.es.md)**: muestra qué entra y qué sale de cada sistema, las etapas y los controles; tu IA lo lee e indica cuál le sirve a tu video.
+- **[Receta del guion hablado (en portugués)](SKILL.md)**: orienta a la IA para contar qué hay de nuevo, cuál es el problema en la vida de la persona y qué hacer, en tono de conversación.
+- **[Reglas de revisión (en portugués)](SKILL.md)**: piden separar la opinión de los hechos, buscar la fuente oficial y revisar la claridad; lo que falta confirmar queda como pendiente.
+
+**Lo que viene incluido**
+
+- **[Ejemplo real de estilo (en portugués)](references/estilo-nei.md)**: muestra un texto criticado, el guion hablado original y la versión aceptada, con el aviso de qué corregir antes de publicar.
+- **[Orientación para convertirlo en video (en portugués)](SKILL.md)**: explica cómo llevar el guion hablado a otro sistema de video, sin cambiar el texto a la fuerza; el kit no arma el video.
+
 ---
 
 ## Instalación técnica

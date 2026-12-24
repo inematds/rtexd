@@ -409,7 +409,7 @@
 
 <!-- ========== EM UMA FRASE ========== -->
 <section id="resumo"><div class="wrap"><div class="col">
-  <p class="kicker">En una frase</p>
+  <p class="kicker">Para qué sirve este kit</p>
   <p class="frase"><strong>Quieres convertir una idea en video sin equivocarte de formato ni publicar algo que nadie revisó.</strong> Este mapa muestra los ocho sistemas de video de INEMA, qué entra y qué sale de cada uno, y los controles por los que pasa cada video:</p>
   <ul class="tres-j">
     <li><b>rtexd</b>: escribe solo el guion hablado, como explica Nei (qué hay de nuevo, cuál es el problema, qué hacer);</li>
@@ -988,6 +988,26 @@
 </div></section>
 
 <!-- ========== ANTES DE INSTALAR ========== -->
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<p class="kicker">Cuánto cuesta</p>
+<h2>Qué es gratis y qué gasta IA</h2>
+<p class="sub">La guía, el mapa y rtexd son gratuitos. Para escribir el guion hablado, necesitas la suscripción de Claude o de ChatGPT, y el uso gasta el límite del plan. El video es opcional: seis de los ocho sistemas usan HeyGen, que se paga aparte. Revisa los precios en los sitios oficiales.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 IA</h3><p>Lee el mapa, indica el sistema, escribe el guion hablado, verifica los hechos y revisa la claridad. Todo eso gasta el límite de tu plan.</p></div>
+<div class="cu-c"><h3>⚙️ Programa, sin IA</h3><p>rtexd no trae programa: son solo textos con reglas. Descargar la carpeta y leer la guía no gasta IA.</p></div>
+<div class="cu-c"><h3>🔌 Servicio externo</h3><p>rtexd no llama a ninguna. Si quieres video con avatar, HeyGen es un servicio externo y gasta crédito.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Etapa</th><th>Quién lo hace</th><th>Qué gasta</th><th>Dónde se cambia el modelo</th></tr>
+<tr><td data-l="Etapa">Pegar el pedido y elegir el sistema de video</td><td data-l="Quién lo hace">🧠 Claude Code o Codex</td><td data-l="Qué gasta">límite de tu plan</td><td data-l="Dónde se cambia el modelo">el modelo de la sesión abierta</td></tr>
+<tr><td data-l="Etapa">Instalar rtexd como skill (opcional)</td><td data-l="Quién lo hace">🙋 tú</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Escribir el guion hablado: qué hay de nuevo, cuál es el problema y qué hacer</td><td data-l="Quién lo hace">🧠 Claude Code o Codex</td><td data-l="Qué gasta">límite de tu plan</td><td data-l="Dónde se cambia el modelo">el modelo de la sesión abierta</td></tr>
+<tr><td data-l="Etapa">Verificar los hechos y revisar la claridad</td><td data-l="Quién lo hace">🧠 Claude Code o Codex</td><td data-l="Qué gasta">límite de tu plan</td><td data-l="Dónde se cambia el modelo">el modelo de la sesión abierta</td></tr>
+<tr><td data-l="Etapa">Generar el avatar en HeyGen, si quieres video con rostro (opcional)</td><td data-l="Quién lo hace">🔌 HeyGen</td><td data-l="Qué gasta">crédito de HeyGen</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+</table></div>
+<p class="cu-n">Este repositorio no tiene código que llame a una IA; cada sistema de video tiene su propio repositorio, y es ahí donde se revisa su costo.</p>
+</div></section>
+
 <section id="precisa"><div class="wrap">
   <p class="kicker">Antes de instalar</p>
   <h2>Lo que necesitas tener, y lo que el mapa no promete</h2>
@@ -1013,6 +1033,29 @@
 </div></section>
 
 <!-- ========== NA PRÁTICA ========== -->
+<section id="kit"><div class="wrap">
+<p class="kicker">Qué incluye el kit</p>
+<h2>Todo lo que recibes, en una lista</h2>
+<p class="sub">Este kit te ayuda a elegir cuál de los ocho sistemas de video de INEMA va con tu idea y a escribir el guion hablado de un video corto que cualquier persona entiende a la primera. Para eso, recibes todo lo que está en la lista de abajo. Es gratis y abierto, solo texto en una carpeta; quien lo usa es tu IA (Claude Code o Codex, con tu suscripción), cuando tú se lo pides.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Lo que tu IA usa para indicar el sistema y escribir</h3>
+<ul class="lista sim">
+<li><div><strong>Mapa de los ocho sistemas de video</strong><span>muestra qué entra y qué sale de cada sistema, las etapas y los controles; tu IA lo lee e indica cuál le sirve a tu video.</span></div></li>
+<li><div><strong>Receta del guion hablado (en portugués)</strong><span>orienta a la IA para contar qué hay de nuevo, cuál es el problema en la vida de la persona y qué hacer, en tono de conversación.</span></div></li>
+<li><div><strong>Reglas de revisión (en portugués)</strong><span>piden separar la opinión de los hechos, buscar la fuente oficial y revisar la claridad; lo que falta confirmar queda como pendiente.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Lo que viene incluido</h3>
+<ul class="lista sim">
+<li><div><strong>Ejemplo real de estilo (en portugués)</strong><span>muestra un texto criticado, el guion hablado original y la versión aceptada, con el aviso de qué corregir antes de publicar.</span></div></li>
+<li><div><strong>Orientación para convertirlo en video (en portugués)</strong><span>explica cómo llevar el guion hablado a otro sistema de video, sin cambiar el texto a la fuerza; el kit no arma el video.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
 <section id="comecar"><div class="wrap"><div class="col">
   <p class="kicker">En la práctica</p>
   <h2>Para empezar, pega este pedido en tu IA</h2>

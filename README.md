@@ -30,6 +30,29 @@ Abra o Claude Code ou o Codex numa pasta sua e cole:
 
 Onde baixar: não há instalador. O repositório é https://github.com/inematds/rtexd.
 
+## Quanto custa
+
+O guia, o mapa e o rtexd são gratuitos. Para escrever a fala, você precisa da assinatura do Claude ou do ChatGPT, e o uso gasta o limite do plano. Vídeo é opcional: seis dos oito sistemas usam o HeyGen, pago à parte. Confira os preços nos sites oficiais.
+
+- **🧠 IA:** Lê o mapa, indica o sistema, escreve a fala, confere os fatos e revisa a clareza. Tudo isso gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** O rtexd não traz programa: são só textos com regras. Baixar a pasta e ler o guia não gasta IA.
+- **🔌 Serviço externo:** O rtexd não chama nenhuma. Se você quiser vídeo com avatar, o HeyGen é um serviço externo e gasta crédito.
+
+## O que vem no kit
+
+Este kit serve para escolher qual dos oito sistemas de vídeo do INEMA combina com a sua ideia e escrever a fala de um vídeo curto que um leigo entende de primeira. Para isso, você recebe:
+
+**O que a sua IA usa para indicar o sistema e escrever**
+
+- **[Mapa dos oito sistemas de vídeo](README.md)**: mostra o que entra e o que sai de cada sistema, as etapas e as conferências; a sua IA lê e indica qual serve ao seu vídeo.
+- **[Receita da fala](SKILL.md)**: orienta a IA a contar a novidade, o problema na vida da pessoa e a saída prática, em tom de conversa.
+- **[Regras de conferência](SKILL.md)**: manda separar opinião de fato, buscar fonte oficial e revisar a clareza; o que falta confirmar vira pendência.
+
+**O que vem junto**
+
+- **[Exemplo real de estilo](references/estilo-nei.md)**: mostra um texto criticado, a fala original e a versão aceita, com aviso do que corrigir antes de publicar.
+- **[Orientação para virar vídeo](SKILL.md)**: explica como levar a fala a outro sistema de vídeo, sem mudar o texto à força; o kit não monta o vídeo.
+
 ---
 
 ## Instalação técnica
