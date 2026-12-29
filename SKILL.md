@@ -9,6 +9,8 @@ Transforme um tema ou uma opinião do Nei em uma explicação falada que um leig
 
 ## Escrita
 
+**Leia primeiro `~/projetos/inema-design/regras/voz-nei.md`: é o modelo da fala do Nei e vence esta skill no jeito de falar.**
+
 Leia [references/estilo-nei.md](references/estilo-nei.md) ao escrever. Ali estão a crítica, a fala original e o texto aprovado que originaram esta skill.
 
 - Apresente o produto ou a novidade e diga o que permite fazer. Quem nunca ouviu falar precisa entender antes de receber a crítica.

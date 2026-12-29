@@ -1,5 +1,7 @@
 # Referência de estilo aprovada em 29/11/2026
 
+Modelo atual, com esta e outras falas: `~/projetos/inema-design/regras/voz-nei.md`.
+
 Pedido: “sim use e vamos criar um novo skill rtexd”.
 
 ## O problema apontado
